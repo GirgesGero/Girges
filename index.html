@@ -4,1320 +4,646 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Girges Gaber | Freelance Graphic Designer • Frontend Developer • IT Specialist</title>
-    <meta name="description" content="Girges Gaber - Freelance Graphic Designer (Photoshop, CorelDRAW, Illustrator, Inkscape), Frontend Web Developer & IT Systems Specialist.">
-    <meta name="keywords" content="Girges Gaber, Freelancer, Freelance Graphic Designer, Photoshop, CorelDRAW, Illustrator, Inkscape, Frontend Developer, Web Development, IT Support, Networking, Cybersecurity">
+    <title>Girges Gaber | Freelance WordPress &amp; Theme Developer • Graphic Designer • IT Support</title>
+    <meta name="description" content="Portfolio of Girges Gaber — Freelance WordPress & Theme Developer, Graphic Designer, and IT Support Specialist based in Egypt.">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
-    <!-- AOS -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- ==================== CUSTOM CURSOR ==================== -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
-    <div class="cursor-trail" id="cursorTrail"></div>
-    <div class="mouse-glow" id="mouseGlow"></div>
-    <canvas id="cursorParticles"></canvas>
-
-    <!-- ==================== LOADING SCREEN ==================== -->
-    <div id="loader">
-        <div class="loader-terminal">
-            <div class="terminal-header">
-                <span class="terminal-dot red"></span>
-                <span class="terminal-dot yellow"></span>
-                <span class="terminal-dot green"></span>
-                <span class="terminal-title">Girges OS v3.5 • Freelance Studio &amp; Tech Engine</span>
-            </div>
-            <div class="terminal-body">
-                <div class="terminal-line" data-delay="0">
-                    <span class="terminal-prompt">&gt;</span>
-                    <span class="terminal-text">Initializing Creative Engine (Ps, Ai, Cdr, Ink)...</span>
-                    <span class="terminal-status"><i class="fa-solid fa-spinner fa-spin"></i></span>
-                </div>
-                <div class="terminal-line" data-delay="400">
-                    <span class="terminal-prompt">&gt;</span>
-                    <span class="terminal-text">Compiling Frontend UI Components & DOM...</span>
-                    <span class="terminal-status"><i class="fa-solid fa-spinner fa-spin"></i></span>
-                </div>
-                <div class="terminal-line" data-delay="800">
-                    <span class="terminal-prompt">&gt;</span>
-                    <span class="terminal-text">Connecting IT Systems & Network Infrastructure...</span>
-                    <span class="terminal-status"><i class="fa-solid fa-spinner fa-spin"></i></span>
-                </div>
-                <div class="terminal-line" data-delay="1200">
-                    <span class="terminal-prompt">&gt;</span>
-                    <span class="terminal-text">Loading Freelance Portfolios & Code Repositories...</span>
-                    <span class="terminal-status"><i class="fa-solid fa-spinner fa-spin"></i></span>
-                </div>
-                <div class="terminal-line terminal-success" data-delay="1600">
-                    <span class="terminal-prompt">&gt;</span>
-                    <span class="terminal-text">All Freelance & Technical Systems Ready.</span>
-                    <span class="terminal-status"><i class="fa-solid fa-check-circle"></i></span>
-                </div>
-            </div>
-        </div>
+    <!-- ==================== AMBIENT AURORA BACKDROP ==================== -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+        <div class="ambient-orb orb-4"></div>
+        <div class="ambient-grid"></div>
     </div>
 
-    <!-- ==================== SCROLL PROGRESS ==================== -->
-    <div id="scroll-progress"></div>
-
-    <!-- ==================== PARTICLES BACKGROUND ==================== -->
-    <div id="particles-js"></div>
+    <!-- ==================== SCROLL PROGRESS BAR ==================== -->
+    <div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- ==================== NAVBAR ==================== -->
-    <nav class="navbar navbar-expand-lg navbar-dark cyber-navbar fixed-top">
+    <nav class="navbar navbar-expand-lg site-navbar fixed-top" aria-label="Primary navigation">
         <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
-                <span class="brand-logo-badge"><i class="fa-solid fa-shapes"></i></span>
-                <span class="brand-text">Girges<span class="brand-highlight">.DevDesign</span></span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarContent">
-                <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#pillars">Specializations</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects & Works</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact-hub">Contact</a></li>
-                </ul>
-                <div class="d-flex align-items-center gap-3">
-                    <button id="theme-toggle" class="btn btn-sm btn-outline-light rounded-circle" title="Toggle Theme">
-                        <i class="fa-solid fa-moon"></i>
-                    </button>
-                    <a href="CV%20Girges%20Gaber.pdf" download class="btn cyber-btn btn-sm">
-                        <i class="fa-solid fa-download"></i> Download CV
-                    </a>
+            <div class="nav-glass-shell">
+                <a class="navbar-brand" href="#home">
+                    <span class="brand-mark">G</span>
+                    <span>Girges Gaber</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact-hub">Contact</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+                        <a href="CV%20Girges%20Gaber.pdf" download class="btn btn-accent btn-sm">
+                            <i class="fa-solid fa-download"></i> Download CV
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- ==================== HERO SECTION (CREATIVE STUDIO & EXECUTIVE IDENTITY) ==================== -->
-    <section id="home" class="hero-section">
-        <!-- Ambient Atmospheric Fluid Lights -->
-        <div class="hero-ambient-glow glow-1"></div>
-        <div class="hero-ambient-glow glow-2"></div>
-        <div class="hero-ambient-glow glow-3"></div>
-        <div class="hero-mesh-grid"></div>
+    <main>
 
-        <div class="container position-relative">
-            <div class="row align-items-center g-4 g-lg-5">
-                
-                <!-- Left Column: Executive Bio, Creative Stack & CTAs -->
-                <div class="col-lg-7">
-                    <div class="hero-content" data-aos="fade-right" data-aos-duration="900">
-                        
-                        <!-- Status Live Beacon Pill -->
-                        <div class="hero-status-pill">
-                            <span class="status-live-beacon"></span>
-                            <span>Available for Freelance &amp; Selected Projects</span>
-                            <span class="status-mode-badge"><i class="fa-solid fa-sparkles"></i> 2026 Ready</span>
+        <!-- ==================== HERO ==================== -->
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-7 order-2 order-lg-1">
+                        <div class="availability-pill hero-animate" style="--delay: 0.05s">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Freelance WordPress &amp; Theme Developer &bull; Late 2025 &ndash; Present</span>
                         </div>
 
-                        <!-- Main Heading with Creative Accent -->
-                        <h1 class="hero-main-title">
-                            Girges Gaber
-                        </h1>
-
-                        <!-- Dynamic Tri-Discipline Subtitle -->
-                        <div class="hero-dynamic-subtitle">
-                            <span class="gradient-text-design"><i class="fa-solid fa-palette"></i> Graphic Designer</span> 
-                            <span class="subtitle-dot">&bull;</span> 
-                            <span class="gradient-text-code"><i class="fa-solid fa-code"></i> Frontend Developer</span> 
-                            <span class="subtitle-dot">&bull;</span> 
-                            <span class="gradient-text-it"><i class="fa-solid fa-shield-halved"></i> IT Specialist</span>
-                        </div>
-
-                        <!-- Typed.js Focus Terminal Bar -->
-                        <div class="hero-typed-bar">
-                            <span class="typed-prefix"><i class="fa-solid fa-terminal text-primary"></i> Focus:</span>
-                            <span id="typed-text" class="typed-target"></span>
-                        </div>
-                        
-                        <!-- Concise Bio -->
-                        <p class="hero-bio-lead">
-                            Freelance Multi-Disciplinary Creator combining 4+ years of expertise in 
-                            <strong>Graphic Design &amp; Vector Branding</strong> (<span class="ps-tag tech-highlight">Photoshop</span>, <span class="ai-tag tech-highlight">Illustrator</span>, <span class="cdr-tag tech-highlight">CorelDRAW</span>, <span class="ink-tag tech-highlight">Inkscape</span>), 
-                            modern <strong>Frontend Web Engineering</strong>, and robust <strong>IT Systems &amp; Infrastructure</strong>.
+                        <h1 class="hero-title hero-animate" style="--delay: 0.12s">Girges Gaber</h1>
+                        <p class="hero-role hero-animate" style="--delay: 0.18s">Freelance WordPress Websites &amp; Custom Theme Development</p>
+                        <p class="hero-summary hero-animate" style="--delay: 0.24s">
+                            Freelance WordPress developer since late 2025 specializing in custom WordPress websites, bespoke themes, WooCommerce stores, and Arabic RTL/LTR interfaces &mdash; backed by hands-on experience in graphic design and IT systems.
                         </p>
 
-                        <!-- Software & Creative Stack Chips Bar -->
-                        <div class="hero-stack-chips">
-                            <span class="stack-chip chip-ps" data-tool="photoshop"><i class="fa-solid fa-image"></i> Photoshop</span>
-                            <span class="stack-chip chip-ai" data-tool="illustrator"><i class="fa-solid fa-pen-nib"></i> Illustrator</span>
-                            <span class="stack-chip chip-cdr" data-tool="coreldraw"><i class="fa-solid fa-bezier-curve"></i> CorelDRAW</span>
-                            <span class="stack-chip chip-ink" data-tool="inkscape"><i class="fa-solid fa-vector-square"></i> Inkscape</span>
-                            <span class="stack-chip chip-web" data-tool="frontend"><i class="fa-brands fa-html5"></i> Frontend Web</span>
-                            <span class="stack-chip chip-it" data-tool="it"><i class="fa-solid fa-network-wired"></i> IT &amp; Networks</span>
-                        </div>
-
-                        <!-- Action CTAs -->
-                        <div class="hero-action-buttons">
-                            <a href="#projects" class="btn btn-hero-primary">
-                                <i class="fa-solid fa-layer-group"></i> <span>Explore Works</span>
-                                <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                        <div class="hero-actions hero-animate" style="--delay: 0.30s">
+                            <a href="#projects" class="btn btn-accent">
+                                View Projects <i class="fa-solid fa-arrow-down ms-1"></i>
                             </a>
-                            <a href="#contact-hub" class="btn btn-hero-secondary">
-                                <i class="fa-solid fa-paper-plane"></i> <span>Hire Me / Contact</span>
+                            <a href="https://wa.me/201277885621?text=Hello%20Girges%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                                <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
                             </a>
-                            <a href="CV%20Girges%20Gaber.pdf" download class="btn btn-hero-cv">
-                                <i class="fa-solid fa-download"></i> <span>Download CV</span>
+                            <a href="CV%20Girges%20Gaber.pdf" download class="btn btn-outline-soft">
+                                <i class="fa-solid fa-download"></i> Download CV
                             </a>
                         </div>
 
-                        <!-- Minimalist Metrics Bar -->
-                        <div class="hero-metrics-strip">
-                            <div class="metric-item">
-                                <span class="metric-val"><span class="hero-stat-num" data-target="50">0</span><span class="accent-mark">+</span></span>
-                                <span class="metric-txt">Delivered Projects</span>
+                        <div class="hero-stats hero-animate" style="--delay: 0.36s" aria-label="Key highlights">
+                            <div class="stat-item">
+                                <strong data-count="4" data-suffix="+">4+</strong>
+                                <span>Years Experience</span>
                             </div>
-                            <div class="metric-sep-line"></div>
-                            <div class="metric-item">
-                                <span class="metric-val"><span class="hero-stat-num" data-target="4">0</span><span class="accent-mark">+</span></span>
-                                <span class="metric-txt">Years Experience</span>
+                            <div class="stat-divider" aria-hidden="true"></div>
+                            <div class="stat-item">
+                                <strong data-count="50" data-suffix="+">50+</strong>
+                                <span>Delivered Works</span>
                             </div>
-                            <div class="metric-sep-line"></div>
-                            <div class="metric-item">
-                                <span class="metric-val"><span class="hero-stat-num" data-target="100">0</span><span class="accent-mark">%</span></span>
-                                <span class="metric-txt">Precision &amp; Quality</span>
+                            <div class="stat-divider" aria-hidden="true"></div>
+                            <div class="stat-item">
+                                <strong data-count="4" data-suffix="">4</strong>
+                                <span>Live Websites</span>
                             </div>
                         </div>
-
                     </div>
-                </div>
 
-                <!-- Right Column: Creative Masterpiece Studio Canvas -->
-                <div class="col-lg-5">
-                    <div class="hero-card-wrapper" data-aos="fade-left" data-aos-duration="1000">
-                        
-                        <div class="creative-studio-card" id="studioMainCard">
-                            
-                            <!-- Card HUD Header -->
-                            <div class="studio-hud-header">
-                                <div class="hud-dots">
-                                    <span class="h-dot dot-r"></span>
-                                    <span class="h-dot dot-y"></span>
-                                    <span class="h-dot dot-g"></span>
+                    <div class="col-lg-5 order-1 order-lg-2">
+                        <div class="profile-stage hero-animate" style="--delay: 0.08s">
+                            <div class="profile-aura" aria-hidden="true"></div>
+                            <div class="profile-card">
+                                <div class="profile-photo-wrap">
+                                    <img src="profile.png" alt="Girges Gaber" class="profile-photo">
                                 </div>
-                                <div class="hud-engine-title">
-                                    <i class="fa-solid fa-cubes-stacked"></i> <span>GirgesStudio.engine</span>
-                                </div>
-                                <div class="hud-telemetry">
-                                    <span class="hud-pill-tag">DPI 300</span>
-                                </div>
-                            </div>
-
-                            <!-- Avatar Stage with Holographic Glow Frame -->
-                            <div class="studio-avatar-stage">
-                                <div class="holo-ring-aura"></div>
-                                <div class="profile-image-box">
-                                    <img src="profile.png" alt="Girges Gaber - Freelance Designer &amp; Developer" class="profile-img-main" onerror="this.style.display='none';this.parentElement.querySelector('.profile-avatar-fallback').style.display='flex'">
-                                    <div class="profile-avatar-fallback" style="display:none;">
-                                        <i class="fa-solid fa-user-astronaut"></i>
-                                    </div>
-                                    <div class="profile-gradient-shade"></div>
-                                    
-                                    <!-- Verified Freelancer Beacon -->
-                                    <div class="verified-pill">
-                                        <span class="verified-radar"></span>
-                                        <i class="fa-solid fa-certificate text-success"></i>
-                                        <span>Verified Freelancer</span>
+                                <div class="profile-card-bar">
+                                    <span class="profile-location">
+                                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                        Qalyubia / Cairo, Egypt
+                                    </span>
+                                    <div class="profile-socials">
+                                        <a href="https://www.linkedin.com/in/girges-gaber-183ba23a5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                                            <i class="fa-brands fa-linkedin-in"></i>
+                                        </a>
+                                        <a href="https://github.com/GirgesGero" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                                            <i class="fa-brands fa-github"></i>
+                                        </a>
+                                        <a href="https://wa.me/201277885621" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                                            <i class="fa-brands fa-whatsapp"></i>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                            <!-- Interactive Creative Color Swatch Strip -->
-                            <div class="canvas-palette-bar">
-                                <div class="palette-swatches">
-                                    <span class="swatch-btn sw-ps" title="Photoshop Blue (#00f5ff)" data-color="#00f5ff"></span>
-                                    <span class="swatch-btn sw-ai" title="Illustrator Amber (#ff9a00)" data-color="#ff9a00"></span>
-                                    <span class="swatch-btn sw-cdr" title="CorelDRAW Emerald (#00c853)" data-color="#00c853"></span>
-                                    <span class="swatch-btn sw-ink" title="Inkscape Rose (#ff007f)" data-color="#ff007f"></span>
-                                    <span class="swatch-btn sw-it" title="IT Indigo (#7b61ff)" data-color="#7b61ff"></span>
+        <!-- ==================== SELECTED PROJECTS ==================== -->
+        <section id="projects" class="section-block section-alt">
+            <div class="container">
+                <header class="section-header" data-reveal>
+                    <span class="section-eyebrow"><i class="fa-solid fa-layer-group"></i> Portfolio</span>
+                    <h2 class="section-title">Selected Projects</h2>
+                    <p class="section-subtitle">Live WordPress websites, custom themes, brand design work, and IT infrastructure solutions</p>
+                </header>
+
+                <div class="project-filters-wrap" data-reveal style="--reveal-delay: 0.06s">
+                    <div class="project-filters" role="tablist" aria-label="Filter projects">
+                        <button type="button" class="filter-btn active" data-filter="all">All</button>
+                        <button type="button" class="filter-btn" data-filter="live">Live Websites</button>
+                        <button type="button" class="filter-btn" data-filter="design">Graphic Design</button>
+                        <button type="button" class="filter-btn" data-filter="it">IT &amp; Systems</button>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Live Project 1: BeHome Furniture -->
+                    <div class="col-lg-6 col-md-6 project-item" data-category="live" data-reveal style="--reveal-delay: 0s">
+                        <article class="project-card">
+                            <button type="button" class="project-media-btn" data-preview-src="projects/behome.png" data-preview-title="BeHome Furniture" data-preview-url="https://behomefurniture.com/" aria-label="Preview BeHome Furniture screenshot">
+                                <img src="projects/behome.png" alt="BeHome Furniture website screenshot" class="project-media-img" loading="lazy">
+                                <span class="live-badge">Live</span>
+                                <span class="media-hover-cue"><i class="fa-solid fa-expand"></i> Full Preview</span>
+                            </button>
+                            <div class="project-body">
+                                <h3 class="project-title">BeHome Furniture</h3>
+                                <p class="project-desc">Custom WordPress furniture and manufacturing storefront featuring an Arabic RTL layout, 4-slide hero showcase, model search, cart counter, and 131-model catalog navigation.</p>
+                                <div class="tag-list">
+                                    <span class="tag-chip">WordPress</span>
+                                    <span class="tag-chip">Custom Theme</span>
+                                    <span class="tag-chip">Arabic RTL</span>
+                                    <span class="tag-chip">WooCommerce / Store</span>
                                 </div>
-                                <span class="palette-caption"><i class="fa-solid fa-eye-dropper"></i> Multi-Discipline Craft</span>
                             </div>
+                            <div class="project-footer">
+                                <a href="https://behomefurniture.com/" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+                                    Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                </a>
+                                <button type="button" class="btn-subtle-link" data-preview-src="projects/behome.png" data-preview-title="BeHome Furniture" data-preview-url="https://behomefurniture.com/">
+                                    <i class="fa-regular fa-image"></i> Preview Image
+                                </button>
+                            </div>
+                        </article>
+                    </div>
 
-                            <!-- Card Bottom Information Bar -->
-                            <div class="profile-card-footer">
-                                <div class="profile-meta-left">
-                                    <h4 class="profile-name">Girges Gaber</h4>
-                                    <span class="profile-role">Design &bull; Frontend &bull; IT</span>
+                    <!-- Live Project 2: Aghapy Mart -->
+                    <div class="col-lg-6 col-md-6 project-item" data-category="live" data-reveal style="--reveal-delay: 0.08s">
+                        <article class="project-card">
+                            <button type="button" class="project-media-btn" data-preview-src="projects/aghapy-mart.png" data-preview-title="Aghapy Mart" data-preview-url="https://aghapy-mart.com/" aria-label="Preview Aghapy Mart screenshot">
+                                <img src="projects/aghapy-mart.png" alt="Aghapy Mart website screenshot" class="project-media-img" loading="lazy">
+                                <span class="live-badge">Live</span>
+                                <span class="media-hover-cue"><i class="fa-solid fa-expand"></i> Full Preview</span>
+                            </button>
+                            <div class="project-body">
+                                <h3 class="project-title">Aghapy Mart</h3>
+                                <p class="project-desc">WordPress online grocery and halal butcher storefront serving California branches with category-filtered search, promotional carousel, wishlist/cart tools, and branch directions.</p>
+                                <div class="tag-list">
+                                    <span class="tag-chip">WordPress</span>
+                                    <span class="tag-chip">Custom Theme</span>
+                                    <span class="tag-chip">E-Commerce</span>
+                                    <span class="tag-chip">Category Search</span>
                                 </div>
-                                <div class="profile-tools-icons">
-                                    <span class="tool-circle ps" title="Adobe Photoshop (Ps)">Ps</span>
-                                    <span class="tool-circle ai" title="Adobe Illustrator (Ai)">Ai</span>
-                                    <span class="tool-circle cdr" title="CorelDRAW (Cdr)">Cdr</span>
-                                    <span class="tool-circle ink" title="Inkscape (Ink)">Ink</span>
-                                    <span class="tool-circle code" title="Frontend Web"><i class="fa-solid fa-code"></i></span>
+                            </div>
+                            <div class="project-footer">
+                                <a href="https://aghapy-mart.com/" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+                                    Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                </a>
+                                <button type="button" class="btn-subtle-link" data-preview-src="projects/aghapy-mart.png" data-preview-title="Aghapy Mart" data-preview-url="https://aghapy-mart.com/">
+                                    <i class="fa-regular fa-image"></i> Preview Image
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Live Project 3: EGR Real Estate -->
+                    <div class="col-lg-6 col-md-6 project-item" data-category="live" data-reveal style="--reveal-delay: 0.12s">
+                        <article class="project-card">
+                            <button type="button" class="project-media-btn" data-preview-src="projects/egr-eg.png" data-preview-title="EGR Real Estate — District 1" data-preview-url="https://egr-eg.com/" aria-label="Preview EGR Real Estate screenshot">
+                                <img src="projects/egr-eg.png" alt="EGR Real Estate District 1 website screenshot" class="project-media-img" loading="lazy">
+                                <span class="live-badge">Live</span>
+                                <span class="media-hover-cue"><i class="fa-solid fa-expand"></i> Full Preview</span>
+                            </button>
+                            <div class="project-body">
+                                <h3 class="project-title">EGR Real Estate &mdash; District 1</h3>
+                                <p class="project-desc">Custom WordPress theme and corporate real estate platform showcasing the District 1 commercial complex in Qena with bilingual switcher, filterable unit inventory tabs, roadmap, and investor FAQ.</p>
+                                <div class="tag-list">
+                                    <span class="tag-chip">WordPress</span>
+                                    <span class="tag-chip">Custom Theme</span>
+                                    <span class="tag-chip">Bilingual UI</span>
+                                    <span class="tag-chip">Tabbed Inventory</span>
                                 </div>
                             </div>
-
-                        </div>
-
-                        <!-- Floating Feature Badges (Subtle 3D Floating Physics) -->
-                        <div class="floating-stat-badge badge-left">
-                            <div class="f-icon design-icon"><i class="fa-solid fa-pen-nib"></i></div>
-                            <div class="f-info">
-                                <strong>Graphic &amp; Vector Art</strong>
-                                <span>Ps &bull; Ai &bull; Cdr &bull; Ink</span>
+                            <div class="project-footer">
+                                <a href="https://egr-eg.com/" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+                                    Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                </a>
+                                <button type="button" class="btn-subtle-link" data-preview-src="projects/egr-eg.png" data-preview-title="EGR Real Estate — District 1" data-preview-url="https://egr-eg.com/">
+                                    <i class="fa-regular fa-image"></i> Preview Image
+                                </button>
                             </div>
-                        </div>
+                        </article>
+                    </div>
 
-                        <div class="floating-stat-badge badge-right">
-                            <div class="f-icon code-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                            <div class="f-info">
-                                <strong>Frontend &amp; IT Engine</strong>
-                                <span>Web Apps &bull; Networks</span>
+                    <!-- Live Project 4: RoboEat Restaurant -->
+                    <div class="col-lg-6 col-md-6 project-item" data-category="live" data-reveal style="--reveal-delay: 0.2s">
+                        <article class="project-card">
+                            <button type="button" class="project-media-btn" data-preview-src="projects/roboeat2.png" data-preview-title="RoboEat Restaurant" data-preview-url="https://girgesgero.github.io/RoboEat2/index.html" aria-label="Preview RoboEat Restaurant screenshot">
+                                <img src="projects/roboeat2.png" alt="RoboEat Restaurant website screenshot" class="project-media-img" loading="lazy">
+                                <span class="live-badge">Live</span>
+                                <span class="media-hover-cue"><i class="fa-solid fa-expand"></i> Full Preview</span>
+                            </button>
+                            <div class="project-body">
+                                <h3 class="project-title">RoboEat Restaurant</h3>
+                                <p class="project-desc">Dark-and-gold culinary storefront built with Bootstrap 5 featuring a sticky navigation bar, animated circular dish showcase, and offcanvas basket drawer.</p>
+                                <div class="tag-list">
+                                    <span class="tag-chip">HTML5 &amp; CSS3</span>
+                                    <span class="tag-chip">Bootstrap 5</span>
+                                    <span class="tag-chip">Offcanvas Cart</span>
+                                </div>
                             </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SPECIALIZATION PILLARS ==================== -->
-    <section id="pillars" class="pillars-section">
-        <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">
-                <i class="fa-solid fa-cubes"></i> Core Specializations
-            </h2>
-            <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="100">
-                A unique synergy of visual creativity, frontend engineering, and robust IT infrastructure
-            </p>
-
-            <div class="row g-4 mt-4">
-                <!-- Pillar 1: Graphic Design -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
-                    <div class="pillar-card pillar-design">
-                        <div class="pillar-header">
-                            <div class="pillar-icon">
-                                <i class="fa-solid fa-palette"></i>
+                            <div class="project-footer">
+                                <a href="https://girgesgero.github.io/RoboEat2/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+                                    Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                </a>
+                                <button type="button" class="btn-subtle-link" data-preview-src="projects/roboeat2.png" data-preview-title="RoboEat Restaurant" data-preview-url="https://girgesgero.github.io/RoboEat2/index.html">
+                                    <i class="fa-regular fa-image"></i> Preview Image
+                                </button>
                             </div>
-                            <span class="pillar-tag">Creative & Visual</span>
-                        </div>
-                        <h3>Graphic Design & Vector Art</h3>
-                        <p class="pillar-desc">
-                            Crafting high-impact visual identities, digital artwork, and precision print materials using industry-leading software.
-                        </p>
-                        <div class="pillar-tools">
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> Photoshop (Ps)</span>
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> CorelDRAW (Cdr)</span>
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> Illustrator (Ai)</span>
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> Inkscape (Svg)</span>
-                        </div>
-                        <ul class="pillar-features">
-                            <li><i class="fa-solid fa-star"></i> Brand Identity, Logos & Visual Systems</li>
-                            <li><i class="fa-solid fa-star"></i> Advanced Photo Retouching & Composite Art</li>
-                            <li><i class="fa-solid fa-star"></i> Vector Illustration & Laser Cut Layouts</li>
-                            <li><i class="fa-solid fa-star"></i> Social Media Ads & Print Publications</li>
-                        </ul>
+                        </article>
                     </div>
-                </div>
 
-                <!-- Pillar 2: Frontend Web Development -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
-                    <div class="pillar-card pillar-frontend">
-                        <div class="pillar-header">
-                            <div class="pillar-icon">
-                                <i class="fa-solid fa-laptop-code"></i>
+                    <!-- Design Card 1 -->
+                    <div class="col-lg-6 col-md-6 project-item" data-category="design" data-reveal style="--reveal-delay: 0s">
+                        <article class="project-card project-card-compact">
+                            <div class="project-body">
+                                <div class="compact-card-head">
+                                    <span class="card-icon"><i class="fa-solid fa-pen-nib"></i></span>
+                                    <span class="card-category">Graphic Design</span>
+                                </div>
+                                <h3 class="project-title">Brand Identity &amp; Print Packaging Systems</h3>
+                                <p class="project-desc">Vector logo suites, typography &amp; color guidelines, corporate stationery, and precision CMYK die-cut packaging layouts ready for print and laser cutting.</p>
+                                <div class="tag-list">
+                                    <span class="tag-chip">Illustrator</span>
+                                    <span class="tag-chip">CorelDRAW</span>
+                                    <span class="tag-chip">Inkscape</span>
+                                    <span class="tag-chip">Print &amp; Packaging</span>
+                                </div>
                             </div>
-                            <span class="pillar-tag">Web & UI Engineering</span>
-                        </div>
-                        <h3>Frontend Web Development</h3>
-                        <p class="pillar-desc">
-                            Transforming creative UI concepts into interactive, responsive, pixel-perfect, and ultra-fast web interfaces.
-                        </p>
-                        <div class="pillar-tools">
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> HTML5 & CSS3/SCSS</span>
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> JavaScript (ES6+)</span>
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> Bootstrap 5</span>
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> GSAP & Animations</span>
-                        </div>
-                        <ul class="pillar-features">
-                            <li><i class="fa-solid fa-star"></i> Responsive Mobile-First Web Architecture</li>
-                            <li><i class="fa-solid fa-star"></i> Interactive UI Components & Custom Cursors</li>
-                            <li><i class="fa-solid fa-star"></i> Cross-Browser Compatibility & Clean Code</li>
-                            <li><i class="fa-solid fa-star"></i> Modern Dark / Light Mode Experiences</li>
-                        </ul>
+                        </article>
                     </div>
-                </div>
 
-                <!-- Pillar 3: IT Support & Networking -->
-                <div class="col-lg-4 col-md-6 mx-auto" data-aos="fade-up" data-aos-delay="350">
-                    <div class="pillar-card pillar-it">
-                        <div class="pillar-header">
-                            <div class="pillar-icon">
-                                <i class="fa-solid fa-network-wired"></i>
+                    <!-- Design Card 2 -->
+                    <div class="col-lg-6 col-md-6 project-item" data-category="design" data-reveal style="--reveal-delay: 0.08s">
+                        <article class="project-card project-card-compact">
+                            <div class="project-body">
+                                <div class="compact-card-head">
+                                    <span class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                                    <span class="card-category">Graphic Design</span>
+                                </div>
+                                <h3 class="project-title">Commercial Advertising &amp; Photo Compositing</h3>
+                                <p class="project-desc">Social media ad visuals, product retouching, multi-layer photo manipulation, lighting synthesis, and color grading for digital campaigns.</p>
+                                <div class="tag-list">
+                                    <span class="tag-chip">Adobe Photoshop</span>
+                                    <span class="tag-chip">Photo Retouching</span>
+                                    <span class="tag-chip">Color Grading</span>
+                                    <span class="tag-chip">Social Media Ads</span>
+                                </div>
                             </div>
-                            <span class="pillar-tag">Systems & Infrastructure</span>
-                        </div>
-                        <h3>IT Support & Networking</h3>
-                        <p class="pillar-desc">
-                            Ensuring enterprise-grade system stability, networking uptime, hardware integrity, and baseline cybersecurity defense.
-                        </p>
-                        <div class="pillar-tools">
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> Windows & Linux</span>
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> CCNA & LAN/WAN</span>
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> Active Directory</span>
-                            <span class="tool-chip"><i class="fa-solid fa-check"></i> Security Tools</span>
-                        </div>
-                        <ul class="pillar-features">
-                            <li><i class="fa-solid fa-star"></i> OS Administration & Remote Troubleshooting</li>
-                            <li><i class="fa-solid fa-star"></i> Routers, Switches, VLANs & DHCP/DNS Setup</li>
-                            <li><i class="fa-solid fa-star"></i> Security Audits (Nmap, Wireshark, Kali)</li>
-                            <li><i class="fa-solid fa-star"></i> Python & PowerShell Admin Automation</li>
-                        </ul>
+                        </article>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ==================== SKILLS COMMAND CENTER ==================== -->
-    <section id="skills" class="skills-section">
-        <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">
-                <i class="fa-solid fa-microchip"></i> Comprehensive Skills Explorer
-            </h2>
-            <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="100">
-                Click any domain card to explore in-depth capabilities and software proficiencies
-            </p>
-
-            <div class="skills-grid mt-4">
-                <!-- 1. Graphic Design & Photo Editing -->
-                <div class="skill-card skill-card-ps">
-                    <div class="skill-card-inner">
-                        <div class="skill-card-icon icon-design"><i class="fa-solid fa-palette"></i></div>
-                        <h3>Graphic Design & Photo</h3>
-                        <p>Photoshop, Photo Manipulation & Ads</p>
-                        <span class="skill-card-expand">View Skills <i class="fa-solid fa-chevron-down"></i></span>
-                    </div>
-                    <div class="skill-card-skills">
-                        <div class="skill-tag">Adobe Photoshop</div>
-                        <div class="skill-tag">Photo Retouching</div>
-                        <div class="skill-tag">Digital Compositing</div>
-                        <div class="skill-tag">Color Grading</div>
-                        <div class="skill-tag">Social Media Creatives</div>
-                        <div class="skill-tag">Banner & Poster Design</div>
-                        <div class="skill-tag">Visual Effects</div>
-                    </div>
-                </div>
-
-                <!-- 2. Vector Graphics & Branding -->
-                <div class="skill-card skill-card-vector">
-                    <div class="skill-card-inner">
-                        <div class="skill-card-icon icon-vector"><i class="fa-solid fa-pen-nib"></i></div>
-                        <h3>Vector Art & Branding</h3>
-                        <p>CorelDRAW, Illustrator & Inkscape</p>
-                        <span class="skill-card-expand">View Skills <i class="fa-solid fa-chevron-down"></i></span>
-                    </div>
-                    <div class="skill-card-skills">
-                        <div class="skill-tag">CorelDRAW</div>
-                        <div class="skill-tag">Adobe Illustrator</div>
-                        <div class="skill-tag">Inkscape</div>
-                        <div class="skill-tag">Logo & Brand Identity</div>
-                        <div class="skill-tag">Vector Illustration</div>
-                        <div class="skill-tag">Scalable SVGs</div>
-                        <div class="skill-tag">Print & Packaging Layouts</div>
-                    </div>
-                </div>
-
-                <!-- 3. Frontend Web Development -->
-                <div class="skill-card skill-card-frontend">
-                    <div class="skill-card-inner">
-                        <div class="skill-card-icon icon-front"><i class="fa-solid fa-laptop-code"></i></div>
-                        <h3>Frontend Web Dev</h3>
-                        <p>HTML5, CSS3, JS & Bootstrap</p>
-                        <span class="skill-card-expand">View Skills <i class="fa-solid fa-chevron-down"></i></span>
-                    </div>
-                    <div class="skill-card-skills">
-                        <div class="skill-tag">HTML5 Semantic</div>
-                        <div class="skill-tag">CSS3 / SCSS</div>
-                        <div class="skill-tag">JavaScript (ES6+)</div>
-                        <div class="skill-tag">Bootstrap 5</div>
-                        <div class="skill-tag">Responsive Grid & Flexbox</div>
-                        <div class="skill-tag">jQuery & DOM Ops</div>
-                        <div class="skill-tag">Web Animations (GSAP)</div>
-                    </div>
-                </div>
-
-                <!-- 4. UI/UX & Web Aesthetics -->
-                <div class="skill-card skill-card-uiux">
-                    <div class="skill-card-inner">
-                        <div class="skill-card-icon icon-uiux"><i class="fa-solid fa-bezier-curve"></i></div>
-                        <h3>UI/UX & Web Design</h3>
-                        <p>Wireframing & Interface Aesthetics</p>
-                        <span class="skill-card-expand">View Skills <i class="fa-solid fa-chevron-down"></i></span>
-                    </div>
-                    <div class="skill-card-skills">
-                        <div class="skill-tag">UI/UX Design</div>
-                        <div class="skill-tag">Wireframing</div>
-                        <div class="skill-tag">Color Theory</div>
-                        <div class="skill-tag">Typography</div>
-                        <div class="skill-tag">Glassmorphism UI</div>
-                        <div class="skill-tag">Micro-Interactions</div>
-                        <div class="skill-tag">User Flow Design</div>
-                    </div>
-                </div>
-
-                <!-- 5. IT Support & Systems -->
-                <div class="skill-card skill-card-it">
-                    <div class="skill-card-inner">
-                        <div class="skill-card-icon icon-it"><i class="fa-solid fa-headset"></i></div>
-                        <h3>IT Support & Systems</h3>
-                        <p>Windows, Linux & Hardware</p>
-                        <span class="skill-card-expand">View Skills <i class="fa-solid fa-chevron-down"></i></span>
-                    </div>
-                    <div class="skill-card-skills">
-                        <div class="skill-tag">Windows 10 / 11 / Server</div>
-                        <div class="skill-tag">Linux (Ubuntu/Debian)</div>
-                        <div class="skill-tag">Active Directory</div>
-                        <div class="skill-tag">Hardware Diagnostics</div>
-                        <div class="skill-tag">Remote User Support</div>
-                        <div class="skill-tag">Disaster Recovery</div>
-                    </div>
-                </div>
-
-                <!-- 6. Networking & Infrastructure -->
-                <div class="skill-card skill-card-net">
-                    <div class="skill-card-inner">
-                        <div class="skill-card-icon icon-net"><i class="fa-solid fa-network-wired"></i></div>
-                        <h3>Networking</h3>
-                        <p>LAN/WAN, CCNA & Routing</p>
-                        <span class="skill-card-expand">View Skills <i class="fa-solid fa-chevron-down"></i></span>
-                    </div>
-                    <div class="skill-card-skills">
-                        <div class="skill-tag">CCNA Concepts</div>
-                        <div class="skill-tag">LAN / WAN</div>
-                        <div class="skill-tag">Routers & Switches</div>
-                        <div class="skill-tag">DHCP / DNS</div>
-                        <div class="skill-tag">VLAN Segmentation</div>
-                        <div class="skill-tag">TCP/IP Protocol Suite</div>
-                    </div>
-                </div>
-
-                <!-- 7. Cybersecurity & Diagnostic Tools -->
-                <div class="skill-card skill-card-sec">
-                    <div class="skill-card-inner">
-                        <div class="skill-card-icon icon-sec"><i class="fa-solid fa-shield-virus"></i></div>
-                        <h3>Cybersecurity</h3>
-                        <p>Tools, Auditing & Defense</p>
-                        <span class="skill-card-expand">View Skills <i class="fa-solid fa-chevron-down"></i></span>
-                    </div>
-                    <div class="skill-card-skills">
-                        <div class="skill-tag">Kali Linux</div>
-                        <div class="skill-tag">Nmap Scanner</div>
-                        <div class="skill-tag">Wireshark Analysis</div>
-                        <div class="skill-tag">Firewall Configuration</div>
-                        <div class="skill-tag">Security Hardening</div>
-                    </div>
-                </div>
-
-                <!-- 8. Programming & Automation -->
-                <div class="skill-card skill-card-prog">
-                    <div class="skill-card-inner">
-                        <div class="skill-card-icon icon-prog"><i class="fa-solid fa-robot"></i></div>
-                        <h3>Programming & AI</h3>
-                        <p>Python, Scripting & AI Workflows</p>
-                        <span class="skill-card-expand">View Skills <i class="fa-solid fa-chevron-down"></i></span>
-                    </div>
-                    <div class="skill-card-skills">
-                        <div class="skill-tag">Python</div>
-                        <div class="skill-tag">Bash & PowerShell</div>
-                        <div class="skill-tag">Task Automation</div>
-                        <div class="skill-tag">ChatGPT & Claude</div>
-                        <div class="skill-tag">Prompt Engineering</div>
-                        <div class="skill-tag">MS Office Suite</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== PROJECTS & DESIGN SHOWCASE ==================== -->
-    <section id="projects" class="projects-section">
-        <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">
-                <i class="fa-solid fa-rocket"></i> Project & Design Showcase
-            </h2>
-            <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="100">
-                Explore real-world projects across Graphic Design, Frontend Development, IT Systems, and Security
-            </p>
-
-            <!-- Project Filter Tabs -->
-            <div class="project-filters text-center mb-4" data-aos="fade-up" data-aos-delay="200">
-                <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i> All Works</button>
-                <button class="filter-btn" data-filter="design"><i class="fa-solid fa-palette"></i> Graphic Design</button>
-                <button class="filter-btn" data-filter="frontend"><i class="fa-solid fa-code"></i> Frontend Web</button>
-                <button class="filter-btn" data-filter="networking"><i class="fa-solid fa-network-wired"></i> IT & Networking</button>
-                <button class="filter-btn" data-filter="security"><i class="fa-solid fa-shield-halved"></i> Security & Scripts</button>
-            </div>
-
-            <div class="row g-4 mt-4">
-
-                <!-- DESIGN PROJECT 1: Brand Identity & Vector Suite -->
-                <div class="col-lg-4 col-md-6 project-item" data-category="design" data-aos="fade-up" data-aos-delay="100">
-                    <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModalDesign1">
-                        <div class="project-card-image design-bg-1">
-                            <i class="fa-solid fa-pen-nib project-card-icon"></i>
-                            <span class="project-status status-design">Graphic Design</span>
-                        </div>
-                        <div class="project-card-body">
-                            <h4>Brand Identity & Vector Suite</h4>
-                            <div class="project-tech">
-                                <span class="tag-ps">Photoshop</span>
-                                <span class="tag-ai">Illustrator</span>
-                                <span class="tag-cdr">CorelDRAW</span>
-                                <span class="tag-ink">Inkscape</span>
+                    <!-- IT Card 1 -->
+                    <div class="col-lg-6 col-md-6 project-item" data-category="it" data-reveal style="--reveal-delay: 0.12s">
+                        <article class="project-card project-card-compact">
+                            <div class="project-body">
+                                <div class="compact-card-head">
+                                    <span class="card-icon"><i class="fa-solid fa-network-wired"></i></span>
+                                    <span class="card-category">IT &amp; Systems</span>
+                                </div>
+                                <h3 class="project-title">Active Directory &amp; Segmented Network Lab</h3>
+                                <p class="project-desc">Windows Server domain setup (OU hierarchy, Group Policies, DHCP/DNS) paired with a 15+ device segmented VLAN network and firewall rules.</p>
+                                <div class="tag-list">
+                                    <span class="tag-chip">Windows Server</span>
+                                    <span class="tag-chip">Active Directory</span>
+                                    <span class="tag-chip">VLANs &amp; Routing</span>
+                                    <span class="tag-chip">Linux</span>
+                                </div>
                             </div>
-                            <p>Complete corporate visual identity with vector logo systems, color palettes, stationery package, and scalable vector assets.</p>
-                        </div>
-                        <div class="project-card-footer">
-                            <span class="project-link">View Design Case Study <i class="fa-solid fa-arrow-right"></i></span>
-                        </div>
+                        </article>
                     </div>
-                </div>
 
-                <!-- DESIGN PROJECT 2: Photo Manipulation & Creative Ads -->
-                <div class="col-lg-4 col-md-6 project-item" data-category="design" data-aos="fade-up" data-aos-delay="200">
-                    <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModalDesign2">
-                        <div class="project-card-image design-bg-2">
-                            <i class="fa-solid fa-wand-magic-sparkles project-card-icon"></i>
-                            <span class="project-status status-design">Photoshop Art</span>
-                        </div>
-                        <div class="project-card-body">
-                            <h4>Creative Advertising & Photo Compositing</h4>
-                            <div class="project-tech">
-                                <span class="tag-ps">Photoshop</span>
-                                <span>Digital Art</span>
-                                <span>Color Grading</span>
-                                <span>Retouching</span>
+                    <!-- IT Card 2 -->
+                    <div class="col-lg-6 col-md-6 project-item" data-category="it" data-reveal style="--reveal-delay: 0.2s">
+                        <article class="project-card project-card-compact">
+                            <div class="project-body">
+                                <div class="compact-card-head">
+                                    <span class="card-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                                    <span class="card-category">IT &amp; Systems</span>
+                                </div>
+                                <h3 class="project-title">Network Security Auditing &amp; IP CCTV Deployment</h3>
+                                <p class="project-desc">Python-assisted Nmap and Wireshark network diagnostics alongside physical analog/IP CCTV camera installations, NVR storage, and mobile remote viewing.</p>
+                                <div class="tag-list">
+                                    <span class="tag-chip">Python</span>
+                                    <span class="tag-chip">Nmap &amp; Wireshark</span>
+                                    <span class="tag-chip">IP CCTV &amp; NVR</span>
+                                    <span class="tag-chip">Security</span>
+                                </div>
                             </div>
-                            <p>High-impact social media advertising campaigns, commercial product photo composites, lighting adjustments, and artistic retouching.</p>
-                        </div>
-                        <div class="project-card-footer">
-                            <span class="project-link">View Design Details <i class="fa-solid fa-arrow-right"></i></span>
-                        </div>
+                        </article>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- DESIGN PROJECT 3: Vector Graphics & Print Packaging -->
-                <div class="col-lg-4 col-md-6 project-item" data-category="design" data-aos="fade-up" data-aos-delay="300">
-                    <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModalDesign3">
-                        <div class="project-card-image design-bg-3">
-                            <i class="fa-solid fa-vector-square project-card-icon"></i>
-                            <span class="project-status status-design">Vector & Print</span>
-                        </div>
-                        <div class="project-card-body">
-                            <h4>Precision Vector & Packaging System</h4>
-                            <div class="project-tech">
-                                <span class="tag-cdr">CorelDRAW</span>
-                                <span class="tag-ink">Inkscape</span>
-                                <span class="tag-ai">Illustrator</span>
-                                <span>Print Layout</span>
+        <!-- ==================== SERVICES & SKILLS ==================== -->
+        <section id="skills" class="section-block">
+            <div class="container">
+                <header class="section-header" data-reveal>
+                    <span class="section-eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> Expertise</span>
+                    <h2 class="section-title">Services &amp; Skills</h2>
+                    <p class="section-subtitle">Practical capabilities across web interfaces, visual design, and IT operations</p>
+                </header>
+
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <article class="skill-panel" data-reveal style="--reveal-delay: 0s">
+                            <span class="card-icon"><i class="fa-brands fa-wordpress"></i></span>
+                            <h3 class="panel-title">WordPress Websites &amp; Custom Themes</h3>
+                            <p class="panel-desc">Custom WordPress websites, theme development, WooCommerce storefronts, and responsive user interfaces.</p>
+                            <div class="tag-list">
+                                <span class="tag-chip">WordPress</span>
+                                <span class="tag-chip">Custom Theme Dev</span>
+                                <span class="tag-chip">WooCommerce</span>
+                                <span class="tag-chip">Child Themes &amp; UI</span>
+                                <span class="tag-chip">HTML5 &amp; CSS3</span>
+                                <span class="tag-chip">JavaScript (ES6+)</span>
+                                <span class="tag-chip">Bootstrap 5</span>
+                                <span class="tag-chip">Arabic RTL / LTR</span>
                             </div>
-                            <p>Precision vector layouts for commercial packaging, laser-cut templates, large-format banners, and scalable SVG asset libraries.</p>
-                        </div>
-                        <div class="project-card-footer">
-                            <span class="project-link">View Vector Showcase <i class="fa-solid fa-arrow-right"></i></span>
-                        </div>
+                        </article>
                     </div>
-                </div>
 
-                <!-- FRONTEND PROJECT 1: Interactive Cyber Portfolio -->
-                <div class="col-lg-4 col-md-6 project-item" data-category="frontend" data-aos="fade-up" data-aos-delay="150">
-                    <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModalFront1">
-                        <div class="project-card-image front-bg-1">
-                            <i class="fa-solid fa-laptop-code project-card-icon"></i>
-                            <span class="project-status status-frontend">Frontend UI</span>
-                        </div>
-                        <div class="project-card-body">
-                            <h4>Interactive Cyber Identity Platform</h4>
-                            <div class="project-tech">
-                                <span>HTML5</span>
-                                <span>CSS3/SCSS</span>
-                                <span>JavaScript ES6+</span>
-                                <span>Bootstrap 5</span>
-                                <span>GSAP</span>
+                    <div class="col-lg-4">
+                        <article class="skill-panel" data-reveal style="--reveal-delay: 0.08s">
+                            <span class="card-icon"><i class="fa-solid fa-palette"></i></span>
+                            <h3 class="panel-title">Graphic Design &amp; Vector Art</h3>
+                            <p class="panel-desc">Brand identity systems, print layouts, and digital marketing graphics.</p>
+                            <div class="tag-list">
+                                <span class="tag-chip">Adobe Photoshop</span>
+                                <span class="tag-chip">Adobe Illustrator</span>
+                                <span class="tag-chip">CorelDRAW</span>
+                                <span class="tag-chip">Inkscape</span>
+                                <span class="tag-chip">Logo Design</span>
+                                <span class="tag-chip">Print &amp; Packaging</span>
+                                <span class="tag-chip">Photo Manipulation</span>
+                                <span class="tag-chip">Social Creatives</span>
                             </div>
-                            <p>High-performance web portfolio featuring interactive particle cursor, dark/light dynamic theme engine, 3D tilt cards, and glassmorphism.</p>
-                        </div>
-                        <div class="project-card-footer">
-                            <span class="project-link">View Frontend Code <i class="fa-solid fa-arrow-right"></i></span>
-                        </div>
+                        </article>
                     </div>
-                </div>
 
-                <!-- FRONTEND PROJECT 2: Responsive Modern Web UI -->
-                <div class="col-lg-4 col-md-6 project-item" data-category="frontend" data-aos="fade-up" data-aos-delay="250">
-                    <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModalFront2">
-                        <div class="project-card-image front-bg-2">
-                            <i class="fa-solid fa-layer-group project-card-icon"></i>
-                            <span class="project-status status-frontend">Web Application</span>
-                        </div>
-                        <div class="project-card-body">
-                            <h4>Modern Responsive Dashboard UI</h4>
-                            <div class="project-tech">
-                                <span>JavaScript</span>
-                                <span>CSS Grid/Flexbox</span>
-                                <span>Bootstrap 5</span>
-                                <span>UI/UX</span>
+                    <div class="col-lg-4">
+                        <article class="skill-panel" data-reveal style="--reveal-delay: 0.16s">
+                            <span class="card-icon"><i class="fa-solid fa-server"></i></span>
+                            <h3 class="panel-title">IT Support &amp; Networking</h3>
+                            <p class="panel-desc">First-line technical support, network setup, and security diagnostics.</p>
+                            <div class="tag-list">
+                                <span class="tag-chip">Windows 10/11 &amp; Server</span>
+                                <span class="tag-chip">Active Directory</span>
+                                <span class="tag-chip">Linux (Ubuntu / Kali)</span>
+                                <span class="tag-chip">CCNA / LAN &amp; Wi-Fi</span>
+                                <span class="tag-chip">DHCP, DNS &amp; VLANs</span>
+                                <span class="tag-chip">Nmap &amp; Wireshark</span>
+                                <span class="tag-chip">Remote Support</span>
+                                <span class="tag-chip">IP &amp; Analog CCTV</span>
                             </div>
-                            <p>Component-driven web dashboard layout with responsive tables, real-time data filters, modal dialogs, and mobile-first navigation.</p>
-                        </div>
-                        <div class="project-card-footer">
-                            <span class="project-link">View Web Details <i class="fa-solid fa-arrow-right"></i></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- IT / SECURITY PROJECT 1: Nmap Analyzer -->
-                <div class="col-lg-4 col-md-6 project-item" data-category="security" data-aos="fade-up" data-aos-delay="350">
-                    <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal1">
-                        <div class="project-card-image it-bg-1">
-                            <i class="fa-solid fa-satellite-dish project-card-icon"></i>
-                            <span class="project-status status-live">Security Tool</span>
-                        </div>
-                        <div class="project-card-body">
-                            <h4>Nmap Network Security Analyzer</h4>
-                            <div class="project-tech">
-                                <span>Python</span>
-                                <span>Nmap</span>
-                                <span>Networking</span>
-                                <span>Security</span>
-                            </div>
-                            <p>Automated network vulnerability scanning and analysis tool with automatic service detection and HTML/JSON report generation.</p>
-                        </div>
-                        <div class="project-card-footer">
-                            <span class="project-link">View Script & Details <i class="fa-solid fa-arrow-right"></i></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- IT / NETWORKING PROJECT 2: Home Network Lab -->
-                <div class="col-lg-4 col-md-6 project-item" data-category="networking" data-aos="fade-up" data-aos-delay="400">
-                    <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal2">
-                        <div class="project-card-image it-bg-2">
-                            <i class="fa-solid fa-wifi project-card-icon"></i>
-                            <span class="project-status status-active">Infrastructure</span>
-                        </div>
-                        <div class="project-card-body">
-                            <h4>Enterprise Network Infrastructure Lab</h4>
-                            <div class="project-tech">
-                                <span>Networking</span>
-                                <span>Linux</span>
-                                <span>VLANs</span>
-                                <span>Firewall</span>
-                            </div>
-                            <p>Multi-device network infrastructure featuring secure VLAN segmentation for IoT & Main systems, firewall rules, and traffic monitoring.</p>
-                        </div>
-                        <div class="project-card-footer">
-                            <span class="project-link">View Network Setup <i class="fa-solid fa-arrow-right"></i></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- IT / SERVER PROJECT 3: Active Directory Deployment -->
-                <div class="col-lg-4 col-md-6 project-item" data-category="networking security" data-aos="fade-up" data-aos-delay="450">
-                    <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal6">
-                        <div class="project-card-image it-bg-3">
-                            <i class="fa-solid fa-server project-card-icon"></i>
-                            <span class="project-status status-completed">Systems Admin</span>
-                        </div>
-                        <div class="project-card-body">
-                            <h4>Active Directory & Server Deployment</h4>
-                            <div class="project-tech">
-                                <span>Windows Server</span>
-                                <span>Active Directory</span>
-                                <span>Group Policy</span>
-                                <span>DHCP/DNS</span>
-                            </div>
-                            <p>Enterprise Active Directory infrastructure design with OU hierarchical trees, GPO security baselines, and disaster recovery backup protocols.</p>
-                        </div>
-                        <div class="project-card-footer">
-                            <span class="project-link">View Architecture <i class="fa-solid fa-arrow-right"></i></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- IT / SURVEILLANCE PROJECT 4: CCTV Surveillance -->
-                <div class="col-lg-4 col-md-6 project-item" data-category="networking" data-aos="fade-up" data-aos-delay="500">
-                    <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal3">
-                        <div class="project-card-image it-bg-4">
-                            <i class="fa-solid fa-video project-card-icon"></i>
-                            <span class="project-status status-completed">Hardware & Net</span>
-                        </div>
-                        <div class="project-card-body">
-                            <h4>CCTV Surveillance & Remote NVR</h4>
-                            <div class="project-tech">
-                                <span>IP Cameras</span>
-                                <span>NVR Setup</span>
-                                <span>Remote Monitoring</span>
-                                <span>Networking</span>
-                            </div>
-                            <p>Complete physical security installation with IP cameras, NVR storage configuration, remote mobile streaming, and motion triggers.</p>
-                        </div>
-                        <div class="project-card-footer">
-                            <span class="project-link">View Installation Info <i class="fa-solid fa-arrow-right"></i></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- No projects message -->
-                <div class="col-12 text-center no-projects" id="noProjects" style="display: none;">
-                    <div class="no-projects-content">
-                        <i class="fa-solid fa-folder-open"></i>
-                        <h4>No projects in this category</h4>
-                        <p>Try selecting a different filter to see more projects.</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== MODALS ==================== -->
-
-    <!-- Design Modal 1 -->
-    <div class="modal fade" id="projectModalDesign1" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content cyber-modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-pen-nib text-primary"></i> Brand Identity & Vector Suite</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>A comprehensive corporate identity project utilizing <strong>CorelDRAW</strong> and <strong>Adobe Illustrator</strong> for precision vector drafting, combined with <strong>Photoshop</strong> for high-definition product mockups and <strong>Inkscape</strong> for clean SVG web output.</p>
-                    
-                    <h5>Software & Tools Utilized</h5>
-                    <div class="project-tech mt-2">
-                        <span class="tag-ps">Adobe Photoshop</span>
-                        <span class="tag-ai">Adobe Illustrator</span>
-                        <span class="tag-cdr">CorelDRAW</span>
-                        <span class="tag-ink">Inkscape</span>
-                        <span>Brand Guidelines</span>
-                    </div>
-
-                    <h5 class="mt-4">Key Deliverables & Highlights</h5>
-                    <ul>
-                        <li>Vector logo design with monochrome, vertical, and horizontal variations</li>
-                        <li>Typography rules, color palette harmonies (CMYK, RGB, HEX, Pantone)</li>
-                        <li>Corporate stationery (business cards, letterheads, envelopes, badges)</li>
-                        <li>High-res digital mockups and merchandise presentation using Photoshop smart objects</li>
-                        <li>Optimized SVG and EPS vector master files for sharp scaling at any dimension</li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <a href="#contact-hub" class="btn cyber-btn" data-bs-dismiss="modal"><i class="fa-solid fa-comments"></i> Request Design Service</a>
-                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Design Modal 2 -->
-    <div class="modal fade" id="projectModalDesign2" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content cyber-modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-wand-magic-sparkles text-primary"></i> Creative Advertising & Photo Compositing</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Advanced digital image manipulation and photo composition in <strong>Adobe Photoshop</strong>. Combines multiple stock and camera elements into seamless, captivating promotional visuals.</p>
-                    
-                    <h5>Software & Techniques</h5>
-                    <div class="project-tech mt-2">
-                        <span class="tag-ps">Photoshop CC</span>
-                        <span>Non-destructive Masking</span>
-                        <span>Lighting & Shadow Synthesis</span>
-                        <span>Color Grading & Frequency Separation</span>
-                    </div>
-
-                    <h5 class="mt-4">Highlights & Capabilities</h5>
-                    <ul>
-                        <li>Realistic shadow casting and perspective matching across multi-layer composites</li>
-                        <li>Skin retouching and frequency separation for commercial beauty & portrait shoots</li>
-                        <li>Optimized social media campaign banners tailored for Instagram, Facebook, and Web Ads</li>
-                        <li>Atmospheric light bloom, particle effects, and cinematic color curves</li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <a href="#contact-hub" class="btn cyber-btn" data-bs-dismiss="modal"><i class="fa-solid fa-comments"></i> Discuss Graphic Project</a>
-                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Design Modal 3 -->
-    <div class="modal fade" id="projectModalDesign3" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content cyber-modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-vector-square text-primary"></i> Precision Vector & Packaging System</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Specialized vector drafting and die-line preparation for commercial print packaging, signage, and laser manufacturing using <strong>CorelDRAW</strong>, <strong>Inkscape</strong>, and <strong>Illustrator</strong>.</p>
-                    
-                    <h5>Software & Workflows</h5>
-                    <div class="project-tech mt-2">
-                        <span class="tag-cdr">CorelDRAW</span>
-                        <span class="tag-ink">Inkscape</span>
-                        <span class="tag-ai">Illustrator</span>
-                        <span>Die-Cut Vector Layouts</span>
-                        <span>CMYK Print Prep</span>
-                    </div>
-
-                    <h5 class="mt-4">Technical Details</h5>
-                    <ul>
-                        <li>Accurate die-cut packaging templates with bleed margins and folding score lines</li>
-                        <li>Clean vector nodes and curves optimized for CNC & laser cutting output (DXF / SVG / CDR)</li>
-                        <li>Color separation and prepress calibration to avoid print banding and color shifts</li>
-                        <li>Scalable vector icon suites exported for web frontend integration</li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <a href="#contact-hub" class="btn cyber-btn" data-bs-dismiss="modal"><i class="fa-solid fa-comments"></i> Inquire About Print Work</a>
-                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Frontend Modal 1 -->
-    <div class="modal fade" id="projectModalFront1" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content cyber-modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-laptop-code text-primary"></i> Interactive Cyber Identity Platform</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>A cutting-edge frontend web project designed with modern cyber aesthetics, featuring custom interactive canvas cursor physics, glassmorphism UI, theme toggler, and lightweight responsive animations.</p>
-                    
-                    <h5>Frontend Tech Stack</h5>
-                    <div class="project-tech mt-2">
-                        <span>HTML5</span><span>CSS3/SCSS</span><span>JavaScript (ES6+)</span><span>Bootstrap 5</span><span>GSAP</span><span>Particles.js</span>
-                    </div>
-
-                    <h5 class="mt-4">Features</h5>
-                    <ul>
-                        <li>Smooth 60fps custom interactive cursor with particle physics and trailing ring</li>
-                        <li>Dynamic Light/Dark theme switching with local storage persistence</li>
-                        <li>3D tilt effect on hover using CSS matrix transformations and mouse coordinate math</li>
-                        <li>Fully responsive mobile navigation with slide-down drawer and floating action hub</li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <a href="https://github.com/GirgesGero" target="_blank" class="btn cyber-btn"><i class="fa-brands fa-github"></i> GitHub Profile</a>
-                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Frontend Modal 2 -->
-    <div class="modal fade" id="projectModalFront2" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content cyber-modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-layer-group text-primary"></i> Modern Responsive Dashboard UI</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Clean, mobile-first responsive web application layout featuring interactive component states, data filter tabs, and modern accessible UI controls.</p>
-                    
-                    <h5>Frontend Tech Stack</h5>
-                    <div class="project-tech mt-2">
-                        <span>JavaScript ES6</span><span>CSS Grid & Flexbox</span><span>Bootstrap 5</span><span>Font Awesome 6</span>
-                    </div>
-
-                    <h5 class="mt-4">Features</h5>
-                    <ul>
-                        <li>Instant category filtering with zero layout shifts and animated transitions</li>
-                        <li>Accessible modal overlays with keyboard navigation support</li>
-                        <li>Optimized CSS variables for effortless branding and theme maintenance</li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Existing IT Modals (Nmap, Lab, CCTV, AD) -->
-    <div class="modal fade" id="projectModal1" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content cyber-modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-satellite-dish text-primary"></i> Nmap Network Analyzer</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>A Python-based network scanning and analysis tool that automates Nmap scans, parses results, and generates detailed reports for security assessments.</p>
-                    <h5>Technologies Used</h5>
-                    <div class="project-tech mt-2"><span>Python</span><span>Nmap</span><span>Networking</span><span>Security</span></div>
-                    <h5 class="mt-4">Features</h5>
-                    <ul>
-                        <li>Automated network discovery and port scanning</li>
-                        <li>Service version detection and vulnerability assessment</li>
-                        <li>Export results to structured JSON and CSV formats</li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="projectModal2" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content cyber-modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-wifi text-primary"></i> Enterprise Network Infrastructure Lab</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Enterprise-grade network lab supporting multiple client devices with VLAN segmentation, firewall filtering, and proactive network monitoring.</p>
-                    <h5>Technologies Used</h5>
-                    <div class="project-tech mt-2"><span>Networking</span><span>Linux</span><span>Firewall</span><span>VLANs</span></div>
-                    <h5 class="mt-4">Features</h5>
-                    <ul>
-                        <li>VLAN isolation for IoT devices, guest access, and secure workstations</li>
-                        <li>Custom firewall rules and DNS filtering</li>
-                        <li>Real-time traffic inspection and bandwidth management</li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="projectModal3" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content cyber-modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-video text-primary"></i> CCTV Surveillance System</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Professional CCTV surveillance deployment featuring IP cameras, NVR configuration, and remote mobile viewing.</p>
-                    <h5>Technologies Used</h5>
-                    <div class="project-tech mt-2"><span>IP Cameras</span><span>NVR</span><span>Networking</span><span>Security</span></div>
-                    <h5 class="mt-4">Features</h5>
-                    <ul>
-                        <li>IP camera cabling, addressing, and PoE switch setup</li>
-                        <li>NVR storage management and motion triggered alerts</li>
-                        <li>Secure remote viewing configuration via mobile app</li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="projectModal6" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content cyber-modal">
-                <div class="modal-header">
-                    <h3><i class="fa-solid fa-server text-primary"></i> Active Directory & Server Deployment</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Enterprise Active Directory infrastructure design with OU hierarchy, Group Policies, user/computer management, and disaster recovery planning.</p>
-                    <h5>Technologies Used</h5>
-                    <div class="project-tech mt-2"><span>Windows Server</span><span>Active Directory</span><span>Group Policy</span><span>DHCP/DNS</span></div>
-                    <h5 class="mt-4">Features</h5>
-                    <ul>
-                        <li>OU organizational design aligned with security policies</li>
-                        <li>GPO deployment for security baselines and standardized settings</li>
-                        <li>DHCP failover and DNS zone management</li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== CERTIFICATIONS ==================== -->
-    <section id="certifications" class="certifications-section">
-        <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">
-                <i class="fa-solid fa-award"></i> Certifications & Credentials
-            </h2>
-            <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="100">
-                Validated knowledge across Graphic Design, Web Development, IT Support, and Security
-            </p>
-
-            <div class="row g-4 mt-4 justify-content-center">
-                <!-- Cert 1: Graphic Design -->
-                <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="cert-card cert-card-design">
-                        <div class="cert-icon"><i class="fa-solid fa-palette"></i></div>
-                        <h5>Graphic Design & Vector Art</h5>
-                        <span class="cert-status certified">Completed</span>
-                    </div>
-                </div>
-
-                <!-- Cert 2: Web Dev -->
-                <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="150">
-                    <div class="cert-card cert-card-web">
-                        <div class="cert-icon"><i class="fa-solid fa-code"></i></div>
-                        <h5>Web Development</h5>
-                        <span class="cert-status certified">Completed</span>
-                    </div>
-                </div>
-
-                <!-- Cert 3: CCNA -->
-                <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="cert-card">
-                        <div class="cert-icon"><i class="fa-solid fa-network-wired"></i></div>
-                        <h5>CCNA (Cisco)</h5>
-                        <span class="cert-status in-progress">In Progress</span>
-                    </div>
-                </div>
-
-                <!-- Cert 4: Linux -->
-                <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="250">
-                    <div class="cert-card">
-                        <div class="cert-icon"><i class="fa-brands fa-linux"></i></div>
-                        <h5>Linux Fundamentals</h5>
-                        <span class="cert-status certified">Completed</span>
-                    </div>
-                </div>
-
-                <!-- Cert 5: Python -->
-                <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="cert-card">
-                        <div class="cert-icon"><i class="fa-brands fa-python"></i></div>
-                        <h5>Python Programming</h5>
-                        <span class="cert-status certified">Completed</span>
-                    </div>
-                </div>
-
-                <!-- Cert 6: Cybersecurity -->
-                <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="350">
-                    <div class="cert-card">
-                        <div class="cert-icon"><i class="fa-solid fa-user-shield"></i></div>
-                        <h5>Cybersecurity Basics</h5>
-                        <span class="cert-status certified">Completed</span>
-                    </div>
-                </div>
-
-                <!-- Cert 7: MCSA -->
-                <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="400">
-                    <div class="cert-card">
-                        <div class="cert-icon"><i class="fa-brands fa-microsoft"></i></div>
-                        <h5>MCSA Windows Server</h5>
-                        <span class="cert-status planned">Planned</span>
+                        </article>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ==================== SOCIAL MEDIA COMMAND CENTER ==================== -->
-    <section id="social" class="social-section">
-        <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">
-                <i class="fa-solid fa-globe"></i> Connect & Collaborate
-            </h2>
-            <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="100">
-                Connect with me on social platforms and professional networks
-            </p>
-            <div class="social-grid mt-4">
-                <a href="https://www.linkedin.com/in/girges-gaber-183ba23a5/" target="_blank" class="social-card" data-color="#0a66c2" data-aos="zoom-in" data-aos-delay="100">
-                    <i class="fa-brands fa-linkedin-in"></i>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="https://github.com/GirgesGero" target="_blank" class="social-card" data-color="#ffffff" data-aos="zoom-in" data-aos-delay="150">
-                    <i class="fa-brands fa-github"></i>
-                    <span>GitHub</span>
-                </a>
-                <a href="https://www.facebook.com/girgesgero" target="_blank" class="social-card" data-color="#1877f2" data-aos="zoom-in" data-aos-delay="200">
-                    <i class="fa-brands fa-facebook-f"></i>
-                    <span>Facebook</span>
-                </a>
-                <a href="https://wa.me/201277885621" target="_blank" class="social-card" data-color="#25d366" data-aos="zoom-in" data-aos-delay="250">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>WhatsApp</span>
-                </a>
+        <!-- ==================== EXPERIENCE & CREDENTIALS ==================== -->
+        <section id="experience" class="section-block section-alt">
+            <div class="container">
+                <header class="section-header" data-reveal>
+                    <span class="section-eyebrow"><i class="fa-solid fa-briefcase"></i> Career</span>
+                    <h2 class="section-title">Experience &amp; Credentials</h2>
+                    <p class="section-subtitle">Professional timeline, WordPress freelance work, and completed certifications</p>
+                </header>
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="timeline">
+                            <article class="timeline-item" data-reveal style="--reveal-delay: 0s">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <div class="timeline-card">
+                                    <span class="timeline-date">Late 2025 &ndash; Present</span>
+                                    <h3 class="timeline-role">Freelance WordPress &amp; Theme Developer</h3>
+                                    <p class="timeline-org">Self-Employed &bull; WordPress Websites, Custom Themes &amp; E-Commerce</p>
+                                    <ul class="timeline-list">
+                                        <li>Lead end-to-end WordPress website development, custom theme creation, and deployment for commercial clients including BeHome Furniture, Aghapy Mart, and EGR Real Estate.</li>
+                                        <li>Architect bespoke WordPress theme templates, responsive layouts, and interactive UI components with HTML5, CSS3, JavaScript (ES6+), and Bootstrap 5.</li>
+                                        <li>Configure WooCommerce storefronts, product catalogs, and bilingual Arabic RTL/LTR localized experiences tailored for regional and international audiences.</li>
+                                        <li>Optimize loading speed, cross-device responsiveness, and brand visuals while providing ongoing WordPress maintenance and client support.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item" data-reveal style="--reveal-delay: 0.08s">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <div class="timeline-card">
+                                    <span class="timeline-date">April 2023 &ndash; June 2025</span>
+                                    <h3 class="timeline-role">IT Support Technician</h3>
+                                    <p class="timeline-org">Digital Systems World &bull; Cairo, Egypt</p>
+                                    <ul class="timeline-list">
+                                        <li>Delivered first-line hardware, OS, and software troubleshooting alongside routine antivirus, backup, and Active Directory administration.</li>
+                                        <li>Installed and maintained office network routers, switches, and wireless access points with documented support procedures.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item" data-reveal style="--reveal-delay: 0.16s">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <div class="timeline-card">
+                                    <span class="timeline-date">2022 &ndash; 2023</span>
+                                    <h3 class="timeline-role">CCTV Installation &amp; Surveillance Technician</h3>
+                                    <p class="timeline-org">Part-Time / Freelance &bull; Cairo &amp; Qalyubia, Egypt</p>
+                                    <ul class="timeline-list">
+                                        <li>Installed, cabled, and configured analog and IP CCTV cameras, DVR/NVR units, and remote mobile viewing for homes and businesses.</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="credentials-stack">
+                            <article class="info-panel" data-reveal style="--reveal-delay: 0.08s">
+                                <span class="card-label">Current Focus &bull; Late 2025 &ndash; Present</span>
+                                <h3 class="panel-title">WordPress Websites &amp; Custom Themes</h3>
+                                <p class="panel-desc">Dedicated freelancer delivering fast, responsive WordPress sites and tailored themes built for real businesses, e-commerce stores, and Arabic/English audiences.</p>
+                                <div class="tag-list">
+                                    <span class="tag-chip">Custom WordPress Themes</span>
+                                    <span class="tag-chip">WooCommerce Stores</span>
+                                    <span class="tag-chip">Arabic RTL / LTR</span>
+                                    <span class="tag-chip">Speed &amp; Responsive UI</span>
+                                </div>
+                            </article>
+
+                            <article class="info-panel" data-reveal style="--reveal-delay: 0.16s">
+                                <span class="card-label">Certifications &amp; Training</span>
+                                <ul class="cert-list">
+                                    <li>
+                                        <span>WordPress &amp; Web Development</span>
+                                        <span class="cert-badge done">Completed</span>
+                                    </li>
+                                    <li>
+                                        <span>Graphic Design &amp; Vector Art</span>
+                                        <span class="cert-badge done">Completed</span>
+                                    </li>
+                                    <li>
+                                        <span>Linux Fundamentals</span>
+                                        <span class="cert-badge done">Completed</span>
+                                    </li>
+                                    <li>
+                                        <span>Python Programming</span>
+                                        <span class="cert-badge done">Completed</span>
+                                    </li>
+                                    <li>
+                                        <span>Cybersecurity Basics</span>
+                                        <span class="cert-badge done">Completed</span>
+                                    </li>
+                                    <li>
+                                        <span>CCNA (Cisco)</span>
+                                        <span class="cert-badge done">Completed</span>
+                                    </li>
+                                    <li>
+                                        <span>MCSA Windows Server</span>
+                                        <span class="cert-badge done">Completed</span>
+                                    </li>
+                                </ul>
+
+                                <div class="panel-actions">
+                                    <a href="CV%20Girges%20Gaber.pdf" download class="btn btn-accent btn-sm w-100">
+                                        <i class="fa-solid fa-download"></i> Download CV (PDF)
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ==================== INTERACTIVE CONTACT HUB ==================== -->
-    <section id="contact-hub" class="contact-hub-section">
-        <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">
-                <i class="fa-solid fa-satellite-dish"></i> Interactive Communication Hub
-            </h2>
-            <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="100">
-                Available for Graphic Design, Frontend Web Development, and IT Support opportunities
-            </p>
+        <!-- ==================== CONTACT ==================== -->
+        <section id="contact-hub" class="section-block">
+            <div class="container">
+                <header class="section-header" data-reveal>
+                    <span class="section-eyebrow"><i class="fa-solid fa-paper-plane"></i> Contact</span>
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="section-subtitle">Direct channels for project inquiries, freelance collaboration, or full-time roles</p>
+                </header>
 
-            <div class="row g-3 mt-4 justify-content-center">
-                <!-- Save Contact -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-                    <a href="#" id="btn-save-contact" class="contact-action-card">
-                        <div class="contact-action-icon"><i class="fa-solid fa-address-card"></i></div>
-                        <div class="contact-action-text">
-                            <h4>Save Full Contact</h4>
-                            <p>Download vCard with all roles</p>
-                            <span class="contact-action-badge">VCF CARD</span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Call -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
-                    <a href="tel:+201277885621" class="contact-action-card">
-                        <div class="contact-action-icon"><i class="fa-solid fa-phone"></i></div>
-                        <div class="contact-action-text">
-                            <h4>Direct Phone Call</h4>
-                            <p>Fast voice communication</p>
-                            <span class="contact-action-badge">+20 127 788 5621</span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- WhatsApp -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-                    <a href="https://wa.me/201277885621" target="_blank" class="contact-action-card">
-                        <div class="contact-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
-                        <div class="contact-action-text">
-                            <h4>WhatsApp Instant Chat</h4>
-                            <p>Chat directly for projects</p>
-                            <span class="contact-action-badge">Instant Reply</span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Email -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
-                    <a href="mailto:girgesgaber0@gmail.com" class="contact-action-card">
-                        <div class="contact-action-icon"><i class="fa-solid fa-envelope"></i></div>
-                        <div class="contact-action-text">
-                            <h4>Send An Email</h4>
+                <div class="row g-3">
+                    <div class="col-lg-3 col-sm-6">
+                        <a href="https://wa.me/201277885621?text=Hello%20Girges%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity." target="_blank" rel="noopener noreferrer" class="contact-card contact-card-whatsapp" data-reveal style="--reveal-delay: 0s">
+                            <span class="card-icon"><i class="fa-brands fa-whatsapp"></i></span>
+                            <h3>WhatsApp</h3>
+                            <p>Instant Message</p>
+                            <span class="whatsapp-card-cta">Start Chat <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <a href="tel:+201277885621" class="contact-card" data-reveal style="--reveal-delay: 0.08s">
+                            <span class="card-icon"><i class="fa-solid fa-phone"></i></span>
+                            <h3>Phone Call</h3>
+                            <p>+20 127 788 5621</p>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <a href="mailto:girgesgaber0@gmail.com" class="contact-card" data-reveal style="--reveal-delay: 0.16s">
+                            <span class="card-icon"><i class="fa-solid fa-envelope"></i></span>
+                            <h3>Email</h3>
                             <p>girgesgaber0@gmail.com</p>
-                            <span class="contact-action-badge">Email Inbox</span>
-                        </div>
-                    </a>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <a href="#" id="btn-save-contact" class="contact-card" data-reveal style="--reveal-delay: 0.24s">
+                            <span class="card-icon"><i class="fa-solid fa-address-card"></i></span>
+                            <h3>Save Contact</h3>
+                            <p>Download vCard (.vcf)</p>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Download CV -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                    <a href="CV%20Girges%20Gaber.pdf" download class="contact-action-card">
-                        <div class="contact-action-icon"><i class="fa-solid fa-file-pdf"></i></div>
-                        <div class="contact-action-text">
-                            <h4>Download Complete Resume</h4>
-                            <p>Design & Tech CV (PDF)</p>
-                            <span class="contact-action-badge">Resume PDF</span>
-                        </div>
+                <div class="social-row">
+                    <a href="https://www.linkedin.com/in/girges-gaber-183ba23a5/" target="_blank" rel="noopener noreferrer" class="social-pill">
+                        <i class="fa-brands fa-linkedin-in"></i> LinkedIn
                     </a>
-                </div>
-
-                <!-- Share -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
-                    <a href="#" id="btn-share" class="contact-action-card">
-                        <div class="contact-action-icon"><i class="fa-solid fa-share-nodes"></i></div>
-                        <div class="contact-action-text">
-                            <h4>Share Portfolio Profile</h4>
-                            <p>Share with clients & friends</p>
-                            <span class="contact-action-badge">Share Link</span>
-                        </div>
+                    <a href="https://github.com/GirgesGero" target="_blank" rel="noopener noreferrer" class="social-pill">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.facebook.com/girgesgero" target="_blank" rel="noopener noreferrer" class="social-pill">
+                        <i class="fa-brands fa-facebook-f"></i> Facebook
                     </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+    </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="cyber-footer">
-        <div class="container text-center">
-            <div class="footer-brand">
-                <i class="fa-solid fa-shapes text-primary"></i> Girges Gaber
-            </div>
-            <p class="footer-tagline">
-                Freelance Graphic Designer (Photoshop, CorelDRAW, Illustrator, Inkscape) • Frontend Web Developer • IT Specialist
-            </p>
-            <p class="footer-text">&copy; 2026 Girges Gaber. Built with passion & precision.</p>
-            <div class="footer-links">
-                <a href="https://www.linkedin.com/in/girges-gaber-183ba23a5/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="https://github.com/GirgesGero" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="https://wa.me/201277885621" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="mailto:girgesgaber0@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
-            </div>
+    <footer class="site-footer">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Girges Gaber. WordPress &amp; Theme Development, Graphic Design &amp; IT Support.</p>
         </div>
     </footer>
 
-    <!-- ==================== FLOATING ACTION BUTTON ==================== -->
-    <div id="fab-container">
-        <div class="fab-menu" id="fab-menu">
-            <a href="https://wa.me/201277885621" target="_blank" class="fab-item" title="WhatsApp" data-color="#25d366">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
-            <a href="tel:+201277885621" class="fab-item" title="Call" data-color="#00f5ff">
-                <i class="fa-solid fa-phone"></i>
-            </a>
-            <a href="mailto:girgesgaber0@gmail.com" class="fab-item" title="Email" data-color="#7b61ff">
-                <i class="fa-solid fa-envelope"></i>
-            </a>
-            <a href="#" id="fab-save-contact" class="fab-item" title="Save Contact" data-color="#00ff88">
-                <i class="fa-solid fa-address-card"></i>
-            </a>
-            <a href="#home" class="fab-item" title="Back to Top" data-color="#ffffff">
-                <i class="fa-solid fa-arrow-up"></i>
-            </a>
-        </div>
-        <button id="fab-toggle" class="fab-main" title="Quick Actions">
-            <i class="fa-solid fa-comment-dots"></i>
+    <!-- ==================== FLOATING ACTION DOCK ==================== -->
+    <div class="floating-dock">
+        <button id="back-to-top" type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+            <i class="fa-solid fa-arrow-up"></i>
         </button>
+        <a href="https://wa.me/201277885621?text=Hello%20Girges%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+            <span class="wa-pulse-dot" aria-hidden="true"></span>
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
     </div>
 
-    <!-- ==================== COPY TOAST ==================== -->
-    <div id="copy-toast" class="copy-toast">
-        <i class="fa-solid fa-check-circle"></i> Copied to clipboard!
+    <!-- ==================== TOAST ==================== -->
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+    <!-- ==================== REUSABLE IMAGE PREVIEW MODAL ==================== -->
+    <div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="previewModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content preview-modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="previewModalTitle">Project Preview</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-2 p-md-3">
+                    <img src="" alt="" id="previewModalImg" class="preview-modal-img">
+                </div>
+                <div class="modal-footer">
+                    <a href="#" id="previewModalLink" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+                        Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                    </a>
+                    <button type="button" class="btn btn-outline-soft btn-sm" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- ==================== SCRIPTS ==================== -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS & Custom JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.16/dist/typed.umd.js"></script>
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
 </body>
 

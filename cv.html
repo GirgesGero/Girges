@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girges Gaber Shehata - ATS Resume</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 9mm 13mm;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Calibri, Arial, Helvetica, sans-serif;
+            background: #e2e8f0;
+            color: #111827;
+            line-height: 1.28;
+            font-size: 8.9pt;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .no-print {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #0f172a;
+            color: #f8fafc;
+            border-bottom: 1px solid #334155;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .toolbar-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-back {
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .toolbar-back:hover {
+            color: #7dd3fc;
+            text-decoration: underline;
+        }
+
+        .toolbar-title {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toolbar-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            font-family: inherit;
+        }
+
+        .toolbar-btn-primary {
+            background: #0284c7;
+            color: #ffffff;
+        }
+
+        .toolbar-btn-primary:hover {
+            background: #0369a1;
+        }
+
+        .toolbar-btn-secondary {
+            background: #1e293b;
+            color: #f8fafc;
+            border-color: #475569;
+        }
+
+        .toolbar-btn-secondary:hover {
+            background: #334155;
+        }
+
+        .page-wrapper {
+            padding: 24px 16px 40px;
+        }
+
+        .cv-sheet {
+            max-width: 210mm;
+            min-height: 270mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 13mm 15mm;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+        }
+
+        .cv-header {
+            text-align: center;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+            border-bottom: 2px solid #1e3a8a;
+        }
+
+        .cv-name {
+            font-size: 19pt;
+            font-weight: 700;
+            color: #111827;
+            letter-spacing: 0.4px;
+            line-height: 1.12;
+            margin-bottom: 2px;
+        }
+
+        .cv-headline {
+            font-size: 10pt;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 3px;
+        }
+
+        .cv-contact {
+            font-size: 8.6pt;
+            color: #374151;
+            line-height: 1.32;
+        }
+
+        .cv-contact a {
+            color: #374151;
+            text-decoration: none;
+        }
+
+        .cv-contact a:hover {
+            color: #1e3a8a;
+            text-decoration: underline;
+        }
+
+        .cv-section {
+            margin-top: 6px;
+            break-inside: avoid;
+        }
+
+        .cv-section-title {
+            font-size: 9.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #1e3a8a;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 2px;
+            margin-top: 4px;
+            margin-bottom: 4px;
+        }
+
+        .cv-summary {
+            color: #374151;
+            font-size: 8.85pt;
+            line-height: 1.3;
+            text-align: left;
+        }
+
+        .cv-entry {
+            margin-bottom: 5px;
+        }
+
+        .cv-entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .cv-entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .cv-role {
+            font-size: 9.15pt;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .cv-date {
+            font-size: 8.6pt;
+            font-weight: 700;
+            color: #111827;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .cv-org {
+            font-size: 8.7pt;
+            font-style: italic;
+            color: #374151;
+            margin-bottom: 1.5px;
+        }
+
+        .cv-list {
+            margin-left: 16px;
+            color: #374151;
+            font-size: 8.8pt;
+        }
+
+        .cv-list li {
+            margin-bottom: 1.8px;
+            line-height: 1.28;
+        }
+
+        .cv-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .cv-list strong {
+            color: #111827;
+            font-weight: 700;
+        }
+
+        .cv-compact-lines p {
+            color: #374151;
+            font-size: 8.8pt;
+            line-height: 1.3;
+            margin-bottom: 2px;
+        }
+
+        .cv-compact-lines p:last-child {
+            margin-bottom: 0;
+        }
+
+        .cv-compact-lines strong {
+            color: #111827;
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            .cv-sheet {
+                padding: 20px 16px;
+                min-height: auto;
+            }
+
+            .cv-entry-header {
+                flex-direction: column;
+                gap: 1px;
+            }
+
+            .cv-date {
+                white-space: normal;
+            }
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .page-wrapper {
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .cv-sheet {
+                box-shadow: none !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                min-height: auto !important;
+                padding: 0 !important;
+            }
+
+            .cv-contact a {
+                text-decoration: none !important;
+                color: #374151 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="no-print">
+        <div class="toolbar-info">
+            <a href="index.html" class="toolbar-back">&larr; Back to Portfolio</a>
+            <span class="toolbar-title">ATS-Friendly Resume Preview (Single-Column A4)</span>
+        </div>
+        <div class="toolbar-actions">
+            <a href="CV%20Girges%20Gaber.pdf" download class="toolbar-btn toolbar-btn-primary">Download PDF</a>
+            <button type="button" class="toolbar-btn toolbar-btn-secondary" onclick="window.print()">Print / Save PDF</button>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <main class="cv-sheet">
+            <div class="cv-header">
+                <h1 class="cv-name">Girges Gaber Shehata</h1>
+                <p class="cv-headline">Freelance WordPress Website &amp; Custom Theme Developer | Frontend &amp; Graphic Design | IT Support</p>
+                <p class="cv-contact">
+                    Shubra El-Kheima, Qalyubia, Egypt |
+                    <a href="tel:+201277885621">+20 127 788 5621</a> |
+                    <a href="mailto:girgesgaber0@gmail.com">girgesgaber0@gmail.com</a>
+                </p>
+                <p class="cv-contact">
+                    LinkedIn: <a href="https://www.linkedin.com/in/girges-gaber-183ba23a5/" target="_blank" rel="noopener noreferrer">linkedin.com/in/girges-gaber-183ba23a5</a> |
+                    GitHub: <a href="https://github.com/GirgesGero" target="_blank" rel="noopener noreferrer">github.com/GirgesGero</a>
+                </p>
+            </div>
+
+            <section class="cv-section">
+                <h2 class="cv-section-title">Professional Summary</h2>
+                <p class="cv-summary">
+                    Dedicated <strong>Freelance WordPress &amp; Custom Theme Developer (Late 2025 – Present)</strong> specializing in custom WordPress websites, bespoke themes, WooCommerce storefronts, and bilingual Arabic RTL/LTR experiences. Strong background in frontend engineering (HTML5, CSS3, JavaScript, Bootstrap 5) complemented by 4+ years of hands-on experience in graphic design (Photoshop, Illustrator, CorelDRAW, Inkscape) and IT/network support.
+                </p>
+            </section>
+
+            <section class="cv-section">
+                <h2 class="cv-section-title">Work Experience</h2>
+
+                <article class="cv-entry">
+                    <div class="cv-entry-header">
+                        <span class="cv-role">Freelance WordPress &amp; Theme Developer</span>
+                        <span class="cv-date">Late 2025 – Present</span>
+                    </div>
+                    <p class="cv-org">Self-Employed, Egypt</p>
+                    <ul class="cv-list">
+                        <li>Lead end-to-end WordPress website design, custom theme development, and deployment for commercial clients including BeHome Furniture, Aghapy Mart, and EGR Real Estate.</li>
+                        <li>Build custom WordPress theme templates, responsive layouts, and interactive UI components with HTML5, CSS3, JavaScript (ES6+), and Bootstrap 5.</li>
+                        <li>Configure WooCommerce storefronts, category-filtered catalogs, and bilingual Arabic RTL / English LTR localization.</li>
+                        <li>Optimize site speed, cross-device responsiveness, visual branding assets, and provide ongoing WordPress maintenance and technical support.</li>
+                    </ul>
+                </article>
+
+                <article class="cv-entry">
+                    <div class="cv-entry-header">
+                        <span class="cv-role">IT Support Technician</span>
+                        <span class="cv-date">April 2023 – June 2025</span>
+                    </div>
+                    <p class="cv-org">Digital Systems World, Cairo, Egypt</p>
+                    <ul class="cv-list">
+                        <li>Provided first-line IT support for employees, resolving hardware, operating system, and software issues efficiently.</li>
+                        <li>Installed, configured, and maintained office routers, switches, and wireless access points, and assisted with Active Directory resources.</li>
+                        <li>Executed OS updates, endpoint antivirus management, scheduled backups, and documented troubleshooting procedures.</li>
+                    </ul>
+                </article>
+
+                <article class="cv-entry">
+                    <div class="cv-entry-header">
+                        <span class="cv-role">CCTV Installation &amp; Surveillance Technician (Part-Time / Freelance)</span>
+                        <span class="cv-date">2022 – 2023</span>
+                    </div>
+                    <p class="cv-org">Cairo &amp; Qalyubia, Egypt</p>
+                    <ul class="cv-list">
+                        <li>Installed, cabled, and configured analog and IP CCTV surveillance cameras, DVR/NVR units, and remote viewing access for residential and commercial sites.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="cv-section">
+                <h2 class="cv-section-title">Technical Projects</h2>
+                <ul class="cv-list">
+                    <li><strong>WordPress Websites &amp; Custom Themes (Late 2025 – Present):</strong> Built and deployed commercial websites including <em>BeHome Furniture</em> (behomefurniture.com, Arabic RTL furniture store), <em>Aghapy Mart</em> (aghapy-mart.com, multi-branch online grocery), <em>EGR Real Estate</em> (egr-eg.com, custom WordPress theme &amp; District 1 showcase), and <em>RoboEat</em> (girgesgero.github.io/RoboEat2, Bootstrap 5 restaurant UI).</li>
+                    <li><strong>Computer Maintenance &amp; System Recovery (50+ Endpoints):</strong> Diagnosed, repaired, and optimized over 50 computers, performing hardware replacement, Windows/Linux installations, driver updates, and malware removal.</li>
+                    <li><strong>Segmented Network &amp; VLAN Lab (15+ Devices):</strong> Designed and configured a multi-device LAN/Wi-Fi network with router/switch setup, DHCP/DNS services, static IP addressing, and VLAN segmentation.</li>
+                    <li><strong>Network Security Auditing Lab:</strong> Conducted port scanning, service enumeration, and packet analysis exercises in Kali Linux using Nmap and Wireshark, documenting findings and hardening steps.</li>
+                </ul>
+            </section>
+
+            <section class="cv-section">
+                <h2 class="cv-section-title">Technical Skills</h2>
+                <div class="cv-compact-lines">
+                    <p><strong>WordPress &amp; Web Development:</strong> WordPress, Custom Theme Development, WooCommerce, HTML5, CSS3, JavaScript (ES6+), Bootstrap 5, Responsive &amp; RTL/LTR Design, Python &amp; Bash Basics.</p>
+                    <p><strong>IT Support &amp; OS:</strong> Windows 10/11, Windows Server (Active Directory &amp; GPO Basics), Linux (Ubuntu, Debian, Kali Linux), Hardware &amp; Software Troubleshooting, Remote Support (TeamViewer, AnyDesk), MS Office Suite.</p>
+                    <p><strong>Networking &amp; Security:</strong> LAN/WAN, Wi-Fi, Routers &amp; Switches, TCP/IP, DHCP, DNS, VLANs, Nmap, Wireshark, Firewall &amp; Antivirus Management, Analog &amp; IP CCTV / NVR Setup.</p>
+                    <p><strong>Graphic &amp; Vector Design:</strong> Adobe Photoshop, Adobe Illustrator, CorelDRAW, Inkscape.</p>
+                </div>
+            </section>
+
+            <section class="cv-section">
+                <h2 class="cv-section-title">Certifications &amp; Training</h2>
+                <div class="cv-compact-lines">
+                    <p><strong>Completed Courses:</strong> WordPress &amp; Web Development (Custom Themes, HTML5, CSS3, JavaScript), Cisco Certified Network Associate (CCNA), Microsoft Windows Server Administration (MCSA), Linux Fundamentals, Cybersecurity Basics, Python Programming Basics, Graphic Design &amp; Vector Art.</p>
+                </div>
+            </section>
+
+            <section class="cv-section">
+                <h2 class="cv-section-title">Languages</h2>
+                <div class="cv-compact-lines">
+                    <p><strong>Arabic:</strong> Native | <strong>English:</strong> Intermediate (Technical Working Proficiency).</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
