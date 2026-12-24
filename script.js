@@ -19,6 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function applyTheme(theme) {
         html.setAttribute('data-theme', theme);
         localStorage.setItem('girges-theme', theme);
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+            themeMeta.setAttribute('content', theme === 'light' ? '#eaf0fa' : '#050914');
+        }
         if (themeToggle) {
             const icon = themeToggle.querySelector('i');
             if (icon) {
@@ -217,6 +221,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 previewModal.show();
             });
+        });
+
+        previewModalEl.addEventListener('hidden.bs.modal', () => {
+            if (previewModalImg) {
+                previewModalImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+                previewModalImg.alt = '';
+            }
         });
     }
 
