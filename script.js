@@ -229,11 +229,19 @@ document.addEventListener('DOMContentLoaded', () => {
     /* -------------------- Project Filters -------------------- */
     const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
     const projectItems = Array.from(document.querySelectorAll('.project-item'));
+    const projectsDeck = document.getElementById('projectsDeck');
+    const extraProjectsGrid = document.getElementById('extraProjectsGrid');
+    const deckSlots = Array.from(document.querySelectorAll('.deck-slot'));
+
+    let updateDeckStack = () => {};
 
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
             const filter = btn.getAttribute('data-filter') || 'all';
             filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+
+            let visibleDeckCount = 0;
+            let visibleExtraCount = 0;
 
             projectItems.forEach((item) => {
                 const categories = (item.getAttribute('data-category') || '').split(/\s+/);
@@ -244,10 +252,191 @@ document.addEventListener('DOMContentLoaded', () => {
                     item.classList.remove('filter-enter');
                     void item.offsetWidth;
                     item.classList.add('filter-enter');
+                    if (item.classList.contains('deck-slot')) {
+                        item.style.setProperty('--i', String(visibleDeckCount));
+                        visibleDeckCount++;
+                    } else {
+                        visibleExtraCount++;
+                    }
                 }
             });
+
+            if (projectsDeck) projectsDeck.hidden = visibleDeckCount === 0;
+            if (extraProjectsGrid) extraProjectsGrid.hidden = visibleExtraCount === 0;
+            updateDeckStack();
         });
     });
+
+    /* -------------------- Stacked Playing-Card Deck Physics -------------------- */
+    if (deckSlots.length && !prefersReducedMotion) {
+        let deckTicking = false;
+
+        updateDeckStack = () => {
+            const visibleSlots = deckSlots.filter((slot) => !slot.hidden);
+            const rects = visibleSlots.map((slot) => {
+                const topVal = parseFloat(getComputedStyle(slot).top) || 84;
+                return { slot, card: slot.querySelector('.deck-card'), rect: slot.getBoundingClientRect(), stickTop: topVal };
+            });
+
+            rects.forEach((cur, idx) => {
+                if (!cur.card) return;
+                let depth = 0;
+                for (let j = idx + 1; j < rects.length; j++) {
+                    const next = rects[j];
+                    const dist = next.rect.top - next.stickTop;
+                    const range = Math.max(220, window.innerHeight * 0.42);
+                    const cover = 1 - Math.min(1, Math.max(0, dist / range));
+                    depth += cover;
+                }
+                const clampedDepth = Math.min(3, depth);
+                const scale = 1 - clampedDepth * 0.042;
+                const y = -clampedDepth * 10;
+                const bright = 1 - clampedDepth * 0.12;
+                const tilt = -clampedDepth * 1.1;
+                cur.card.style.setProperty('--stack-scale', scale.toFixed(4));
+                cur.card.style.setProperty('--stack-y', `${y.toFixed(1)}px`);
+                cur.card.style.setProperty('--stack-bright', bright.toFixed(3));
+                cur.card.style.setProperty('--stack-tilt', `${tilt.toFixed(2)}deg`);
+            });
+            deckTicking = false;
+        };
+
+        const scheduleDeckUpdate = () => {
+            if (!deckTicking) {
+                deckTicking = true;
+                requestAnimationFrame(updateDeckStack);
+            }
+        };
+
+        window.addEventListener('scroll', scheduleDeckUpdate, { passive: true });
+        window.addEventListener('resize', scheduleDeckUpdate);
+        updateDeckStack();
+    }
+
+    /* -------------------- Isolated Nested Website Scrolling -------------------- */
+    document.querySelectorAll('.deck-viewport').forEach((vp) => {
+        const card = vp.closest('.deck-card');
+        if (card) {
+            vp.addEventListener('pointerenter', () => card.classList.add('is-nested-hover'));
+            vp.addEventListener('pointerleave', () => card.classList.remove('is-nested-hover'));
+        }
+
+        if (!vp.classList.contains('deck-viewport-scroll')) return;
+
+        const progressFill = card ? card.querySelector('.deck-progress-fill') : null;
+        const topBtn = vp.querySelector('.deck-top-btn');
+
+        const updateVpProgress = () => {
+            const maxScroll = Math.max(0, vp.scrollHeight - vp.clientHeight);
+            const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, vp.scrollTop / maxScroll)) : 0;
+            if (progressFill) progressFill.style.transform = `scaleX(${ratio})`;
+            vp.classList.toggle('has-scrolled', vp.scrollTop > 20);
+        };
+
+        vp.addEventListener('scroll', updateVpProgress, { passive: true });
+        updateVpProgress();
+
+        vp.addEventListener('wheel', (e) => {
+            e.stopPropagation();
+            const atTop = vp.scrollTop <= 0 && e.deltaY < 0;
+            const atBottom = vp.scrollTop + vp.clientHeight >= vp.scrollHeight - 1 && e.deltaY > 0;
+            if (atTop || atBottom) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        if (topBtn) {
+            topBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                vp.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+    });
+
+    /* -------------------- Zoom-Through SKILLS Portal -------------------- */
+    const skillsPortal = document.getElementById('skillsPortal');
+    const portalMaskSvg = document.getElementById('portalMaskSvg');
+    const portalMaskText = document.getElementById('portalMaskText');
+    const portalStrokeText = document.getElementById('portalStrokeText');
+    const portalFocusChar = document.getElementById('portalFocusChar');
+
+    if (skillsPortal && portalMaskSvg && portalMaskText && portalStrokeText && !prefersReducedMotion) {
+        let originX = 720;
+        let originY = 455;
+        let portalTicking = false;
+
+        const measurePortalOrigin = () => {
+            try {
+                if (typeof portalMaskText.getExtentOfChar === 'function') {
+                    portalMaskText.removeAttribute('transform');
+                    const ext = portalMaskText.getExtentOfChar(2);
+                    if (ext && ext.width > 0 && ext.height > 0) {
+                        originX = ext.x + ext.width / 2;
+                        originY = ext.y + ext.height / 2;
+                        return;
+                    }
+                }
+                if (portalFocusChar && typeof portalFocusChar.getBBox === 'function') {
+                    const box = portalFocusChar.getBBox();
+                    if (box.width > 0 && box.height > 0) {
+                        originX = box.x + box.width / 2;
+                        originY = box.y + box.height / 2;
+                    }
+                }
+            } catch (_) {}
+        };
+
+        const updateSkillsPortal = () => {
+            const rect = skillsPortal.getBoundingClientRect();
+            const span = Math.max(1, skillsPortal.offsetHeight - window.innerHeight);
+            const progress = Math.min(1, Math.max(0, -rect.top / span));
+
+            const scale = 1 + Math.pow(progress, 2.15) * 68;
+            const centerBlend = Math.min(1, progress * 3.2);
+            const cx = originX + (720 - originX) * centerBlend;
+            const cy = originY + (450 - originY) * centerBlend;
+            const t = `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${scale.toFixed(3)}) translate(${(-originX).toFixed(1)} ${(-originY).toFixed(1)})`;
+            portalMaskText.setAttribute('transform', t);
+            portalStrokeText.setAttribute('transform', t);
+            const strokeOpacity = Math.max(0, 1 - Math.max(0, progress - 0.1) / 0.22);
+            portalStrokeText.style.opacity = strokeOpacity.toFixed(3);
+
+            const maskOpacity = progress < 0.72 ? 1 : Math.max(0, 1 - (progress - 0.72) / 0.22);
+            const cueOpacity = Math.max(0, 1 - progress / 0.16);
+            const destProgress = Math.min(1, Math.max(0, (progress - 0.22) / 0.56));
+            const destScale = 0.76 + destProgress * 0.24;
+            const destOpacity = 0.18 + destProgress * 0.82;
+            const ringScale = 0.82 + progress * 0.95;
+
+            skillsPortal.style.setProperty('--portal-mask-opacity', maskOpacity.toFixed(3));
+            skillsPortal.style.setProperty('--portal-cue-opacity', cueOpacity.toFixed(3));
+            skillsPortal.style.setProperty('--portal-dest-scale', destScale.toFixed(3));
+            skillsPortal.style.setProperty('--portal-dest-opacity', destOpacity.toFixed(3));
+            skillsPortal.style.setProperty('--portal-ring-scale', ringScale.toFixed(3));
+            portalTicking = false;
+        };
+
+        const schedulePortalUpdate = () => {
+            if (!portalTicking) {
+                portalTicking = true;
+                requestAnimationFrame(updateSkillsPortal);
+            }
+        };
+
+        measurePortalOrigin();
+        updateSkillsPortal();
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                measurePortalOrigin();
+                updateSkillsPortal();
+            });
+        }
+        window.addEventListener('scroll', schedulePortalUpdate, { passive: true });
+        window.addEventListener('resize', () => {
+            measurePortalOrigin();
+            schedulePortalUpdate();
+        });
+    }
 
     /* -------------------- Scroll Reveal Choreography -------------------- */
     const revealTargets = Array.from(document.querySelectorAll('[data-reveal]'));
