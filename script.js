@@ -35,9 +35,77 @@ document.addEventListener('DOMContentLoaded', () => {
     applyTheme(savedTheme);
 
     if (themeToggle) {
+        let activeTransition = null;
+        let cleanupTimer = null;
+
         themeToggle.addEventListener('click', () => {
+            if (activeTransition) {
+                try { activeTransition.skipTransition(); } catch (_) {}
+                activeTransition = null;
+            }
+            clearTimeout(cleanupTimer);
+
             const current = html.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-            applyTheme(current === 'light' ? 'dark' : 'light');
+            const next = current === 'light' ? 'dark' : 'light';
+            const toDark = next === 'dark';
+            const duration = toDark ? 640 : 700;
+
+            themeToggle.classList.remove('is-toggling');
+            void themeToggle.offsetWidth;
+            themeToggle.classList.add('is-toggling');
+
+            if (prefersReducedMotion || typeof document.startViewTransition !== 'function') {
+                applyTheme(next);
+                cleanupTimer = setTimeout(() => themeToggle.classList.remove('is-toggling'), 620);
+                return;
+            }
+
+            const rect = themeToggle.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            const endRadius = Math.hypot(
+                Math.max(x, window.innerWidth - x),
+                Math.max(y, window.innerHeight - y)
+            );
+
+            html.classList.toggle('theme-transition-to-dark', toDark);
+
+            const transition = document.startViewTransition(() => {
+                applyTheme(next);
+            });
+            activeTransition = transition;
+
+            const cleanup = () => {
+                if (activeTransition !== transition) return;
+                activeTransition = null;
+                clearTimeout(cleanupTimer);
+                html.classList.remove('theme-transition-to-dark');
+                themeToggle.classList.remove('is-toggling');
+            };
+
+            const clipPath = [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`
+            ];
+
+            transition.ready.then(() => {
+                document.documentElement.animate(
+                    { clipPath: toDark ? [...clipPath].reverse() : clipPath },
+                    {
+                        duration,
+                        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                        pseudoElement: toDark ? '::view-transition-old(root)' : '::view-transition-new(root)'
+                    }
+                );
+            }).catch(cleanup);
+
+            transition.finished.finally(cleanup);
+            cleanupTimer = setTimeout(() => {
+                if (activeTransition === transition) {
+                    try { transition.skipTransition(); } catch (_) {}
+                }
+                cleanup();
+            }, duration + 900);
         });
     }
 
@@ -74,6 +142,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
+
+    /* -------------------- Hero Stage: Fit Name, Parallax -------------------- */
+    const heroStage = document.querySelector('.hero-stage');
+    const heroNameWrap = document.getElementById('heroName');
+    const heroNameFill = heroNameWrap ? heroNameWrap.querySelector('.hero-name-fill') : null;
+
+    function fitHeroName() {
+        if (!heroNameWrap || !heroNameFill) return;
+        heroNameWrap.style.setProperty('--name-size', '100px');
+        const natural = heroNameFill.offsetWidth;
+        const available = heroNameWrap.clientWidth;
+        if (!natural || !available) return;
+        const size = Math.min(240, Math.max(40, (100 * available / natural) * 0.96));
+        heroNameWrap.style.setProperty('--name-size', `${size.toFixed(2)}px`);
+    }
+
+    if (heroNameWrap) {
+        fitHeroName();
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(fitHeroName);
+        }
+        let fitTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(fitTimer);
+            fitTimer = setTimeout(fitHeroName, 120);
+        });
+    }
+
+    if (heroStage && !prefersReducedMotion) {
+        let heroTicking = false;
+        const updateHeroScroll = () => {
+            const ratio = Math.min(1, Math.max(0, (window.scrollY || 0) / Math.max(1, heroStage.offsetHeight)));
+            heroStage.style.setProperty('--hs', ratio.toFixed(3));
+            heroTicking = false;
+        };
+        window.addEventListener('scroll', () => {
+            if (!heroTicking) {
+                heroTicking = true;
+                requestAnimationFrame(updateHeroScroll);
+            }
+        }, { passive: true });
+        updateHeroScroll();
+
+        if (isFinePointer) {
+            heroStage.addEventListener('pointermove', (e) => {
+                const rect = heroStage.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+                heroStage.style.setProperty('--hx', x.toFixed(3));
+                heroStage.style.setProperty('--hy', y.toFixed(3));
+            });
+            heroStage.addEventListener('pointerleave', () => {
+                heroStage.style.setProperty('--hx', '0');
+                heroStage.style.setProperty('--hy', '0');
+            });
+        }
+    }
 
     /* -------------------- Smooth Anchor Scroll & Mobile Auto-Close -------------------- */
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
