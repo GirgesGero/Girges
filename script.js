@@ -314,6 +314,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* -------------------- Isolated Nested Website Scrolling -------------------- */
+    function attachTouchScrollGate(vp, inactiveLabel, activeLabel) {
+        if (isFinePointer) return;
+        vp.classList.add('is-touch-locked');
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'deck-touch-toggle';
+
+        const renderLabel = (active) => {
+            toggleBtn.innerHTML = active
+                ? `<i class="fa-solid fa-xmark"></i> ${activeLabel}`
+                : `<i class="fa-solid fa-hand-pointer"></i> ${inactiveLabel}`;
+        };
+
+        const setTouchScroll = (active) => {
+            vp.classList.toggle('is-touch-locked', !active);
+            toggleBtn.classList.toggle('is-active', active);
+            renderLabel(active);
+        };
+
+        renderLabel(false);
+        vp.appendChild(toggleBtn);
+
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setTouchScroll(vp.classList.contains('is-touch-locked'));
+        });
+        vp.addEventListener('click', () => {
+            if (vp.classList.contains('is-touch-locked')) setTouchScroll(true);
+        });
+    }
+
     document.querySelectorAll('.deck-viewport').forEach((vp) => {
         const card = vp.closest('.deck-card');
         if (card) {
@@ -321,7 +352,14 @@ document.addEventListener('DOMContentLoaded', () => {
             vp.addEventListener('pointerleave', () => card.classList.remove('is-nested-hover'));
         }
 
-        if (!vp.classList.contains('deck-viewport-scroll')) return;
+        const isScrollableImg = vp.classList.contains('deck-viewport-scroll');
+        attachTouchScrollGate(
+            vp,
+            isScrollableImg ? 'Tap to scroll site' : 'Tap to interact inside',
+            isScrollableImg ? 'Done scrolling' : 'Lock page scroll'
+        );
+
+        if (!isScrollableImg) return;
 
         const progressFill = card ? card.querySelector('.deck-progress-fill') : null;
         const topBtn = vp.querySelector('.deck-top-btn');
@@ -367,8 +405,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const measurePortalOrigin = () => {
             try {
+                portalMaskText.removeAttribute('transform');
+                portalStrokeText.removeAttribute('transform');
+                const vw = window.innerWidth || 1440;
+                const vh = window.innerHeight || 900;
+                const visibleSvgW = (vw / vh >= 1440 / 900) ? 1440 : 900 * (vw / vh);
+                portalMaskText.setAttribute('font-size', '340');
+                portalMaskText.setAttribute('letter-spacing', '8');
+                const wordW = typeof portalMaskText.getComputedTextLength === 'function'
+                    ? portalMaskText.getComputedTextLength()
+                    : 880;
+                const targetW = visibleSvgW * (vw < 768 ? 0.8 : 0.86);
+                const fittedSize = wordW > targetW
+                    ? Math.max(96, Math.round(340 * (targetW / wordW)))
+                    : 340;
+                const fittedSpacing = fittedSize < 340
+                    ? Math.max(2, Math.round(8 * (fittedSize / 340)))
+                    : 8;
+                portalMaskText.setAttribute('font-size', String(fittedSize));
+                portalMaskText.setAttribute('letter-spacing', String(fittedSpacing));
+                portalStrokeText.setAttribute('font-size', String(fittedSize));
+                portalStrokeText.setAttribute('letter-spacing', String(fittedSpacing));
+
                 if (typeof portalMaskText.getExtentOfChar === 'function') {
-                    portalMaskText.removeAttribute('transform');
                     const ext = portalMaskText.getExtentOfChar(2);
                     if (ext && ext.width > 0 && ext.height > 0) {
                         originX = ext.x + ext.width / 2;
@@ -459,13 +518,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.02, rootMargin: '0px 0px -10px 0px' });
 
         revealTargets.forEach((el) => {
             if (!markVisibleIfInView(el)) {
                 observer.observe(el);
             }
         });
+
+        window.addEventListener('scroll', () => {
+            revealTargets.forEach((el) => {
+                if (!el.classList.contains('is-visible') && markVisibleIfInView(el)) {
+                    observer.unobserve(el);
+                }
+            });
+        }, { passive: true });
     } else {
         revealTargets.forEach((el) => el.classList.add('is-visible'));
     }
